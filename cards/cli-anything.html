@@ -30,7 +30,7 @@
   --paper:#e8eaec; --paper-hi:#f3f4f5; --paper-lo:#dfe2e5;
   --ink:#12161b; --ink2:#3d464f; --ink3:#434c56;
   --rule:#c2c8cd; --rule-soft:#d3d8dc;
-  --blue:#1f4fd8; --amber:#8a4b06; --red:#8c2f24;
+  --blue:#1a3fa8; --amber:#6b3904; --red:#7d2820;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Courier New",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   color-scheme:light;
@@ -42,8 +42,8 @@ body{
   font-family:var(--sans); font-size:15.5px; line-height:1.85;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
-::selection{background:rgba(31,79,216,.16)}
-a{color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(31,79,216,.32)}
+::selection{background:rgba(26,63,168,.15)}
+a{color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(26,63,168,.34)}
 a:hover{border-bottom-color:var(--blue)}
 code,kbd{font-family:var(--mono); font-size:.875em; background:var(--paper-lo); padding:1px 5px; border-radius:2px}
 h1,h2,h3,h4{margin:0; font-weight:700; line-height:1.32; letter-spacing:-.012em}
@@ -74,11 +74,11 @@ main{display:block}
 /* ---------- 报头 ---------- */
 .masthead{padding:52px 0 26px}
 .wordmark{
-  display:inline-flex; align-items:baseline; gap:10px; margin:0 0 22px;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 10px; margin:0 0 22px;
   font:600 12.5px/1 var(--mono); letter-spacing:.06em; color:var(--ink2);
 }
-.wordmark b{font-size:13px; letter-spacing:.16em; color:var(--ink)}
-.wordmark .ver{border:1px solid var(--rule); padding:4px 7px; color:var(--ink3); font-size:11px}
+.wordmark b{font-size:13px; letter-spacing:.1em; color:var(--ink)}
+.wordmark .ver{border:1px solid var(--rule); padding:4px 7px; color:var(--ink3); font-size:11px; white-space:nowrap; flex:none}
 h1{font-size:clamp(27px,4.6vw,41px); max-width:22em}
 h1 .en{font-family:var(--mono); font-weight:700; letter-spacing:-.02em}
 .lede{
