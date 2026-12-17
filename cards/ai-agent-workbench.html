@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent 学习工作台 · 18 课全中文</title>
+<meta name="description" content="基于微软 ai-agents-for-beginners 18 课的纯中文学习工作台：5 条学习路径、18 课要点与动手任务、进度打卡、随手笔记、节奏计算与 10 题结业自检。">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2710%27%20fill%3D%27%230b5a45%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2721%27%20fill%3D%27none%27%20stroke%3D%27%23f4f5ef%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2711%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2753%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2732%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%2732%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%277%27%20fill%3D%27%23c2571f%27%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/frame.css">
+<style id="page-style">
+/* ============================================================
+   AI Agent 学习工作台
+   ------------------------------------------------------------
+   设计计划（写码之前）
+   Color : 冷灰绿纸底 #e8ebe4 / 纸面 #f4f5ef / 墨 #111a15
+           #0b5a45 回路青（结构、完成、链接）
+           #a84a19 信号橙（只用于「下一课 / 在学 / 动手」这类当下焦点）
+           —— 取自回路图与实验记录纸，不是装饰调色盘
+   Type  : 大标题 宋体栈 "Songti SC" 700，收紧字距
+           正文 / 界面 -apple-system, "PingFang SC"
+           数字 / 标签 ui-monospace, "SF Mono"
+           零外部字体、零 Google Fonts
+   Layout: 1080px 居中，双栏 hero（文案 + 18 节点回路盘），
+           模块化课时列表；打开一课后 1.5 栏（要点 / 侧栏）
+   唯一大胆处：hero 的「学习回路盘」——18 个可点的编号节点绕成一圈，
+           学完一节点亮一格，中心显示已学完数量与下一课。
+   其余一律安静：1px 细线、2px 圆角、零阴影、零渐变、零入场动画。
+   ============================================================ */
+:root{
+  --paper:#e8ebe4; --paper-hi:#f4f5ef; --paper-lo:#dce1d8;
+  --ink:#111a15; --ink-2:#3c4a41; --ink-3:#55635a;
+  --rule:#b9c3b8; --rule-soft:#d2d8cd;
+  --teal:#0b5a45; --teal-wash:#d2e3d9;
+  --signal:#96400f; --signal-wash:#f2dece;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4{margin:0;font-weight:700}
+p{margin:0}
+code,kbd{font-family:var(--mono);font-size:.88em;background:var(--paper-lo);padding:0 3px;border-radius:2px}
+button{font:inherit;color:inherit}
+::selection{background:var(--teal-wash)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:var(--paper-hi);padding:8px 14px}
+.skip:focus{left:12px;top:8px}
+
+/* ---------- 粘顶工具条 ---------- */
+#toolbar{position:sticky;top:0;z-index:60;background:rgba(244,245,239,.94);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border-bottom:1px solid var(--rule)}
+.tb-in{max-width:1080px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.tb-logo{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  background:var(--teal);color:#f4f5ef;font:700 12px/1 var(--serif);border-radius:2px}
+.tb-name{font:600 12.5px/1.4 var(--sans);letter-spacing:.02em}
+.tb-prog{font:11.5px/1.4 var(--mono);color:var(--ink-3);white-space:nowrap}
+.tb-prog b{font-weight:700;color:var(--teal)}
+.tb-spacer{flex:1 1 20px}
+#toolbar button{font:12px/1.2 var(--mono);letter-spacing:.01em;padding:5px 10px;border:1px solid var(--rule);
+  background:var(--paper-hi);border-radius:2px;cursor:pointer}
+#toolbar button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper-hi)}
+#toolbar button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#fff}
+#edit-state{font-size:11px;color:var(--ink-3);white-space:nowrap}
+
+/* ---------- 正文容器 ---------- */
+#doc{max-width:1080px;margin:0 auto;padding:0 24px 64px}
+body.editing #doc{outline:1px dashed var(--teal);outline-offset:10px}
+body.editing #doc a,
+body.editing #doc button,
+body.editing #doc input,
+body.editing #doc label{pointer-events:none}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(280px,.68fr);
+  gap:44px;align-items:center;padding:58px 0 48px;border-bottom:1px solid var(--rule)}
+.source{font:12px/1.5 var(--mono);letter-spacing:.01em;color:var(--ink-3);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.source::before{content:"";width:22px;height:1px;background:var(--ink-3);display:inline-block}
+.source a{color:var(--ink-3)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(42px,5.9vw,76px);
+  line-height:1.08;letter-spacing:-.02em;margin-top:18px}
+.lede{font-size:17px;line-height:1.82;color:var(--ink-2);max-width:37em;margin-top:22px}
+.hero-stats{display:flex;flex-wrap:wrap;margin-top:26px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);width:fit-content;max-width:100%}
+.hero-stats span{padding:11px 20px 11px 0;margin-right:20px;font-size:12px;color:var(--ink-3);white-space:nowrap;
+  border-right:1px solid var(--rule-soft)}
+.hero-stats span:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-stats b{font:600 18px/1 var(--mono);color:var(--ink);margin-right:5px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
+.cta{display:inline-block;background:var(--ink);color:var(--paper-hi);text-decoration:none;
+  font-weight:600;font-size:14px;line-height:1.5;padding:10px 17px;border-radius:2px}
+.cta:hover{background:var(--teal)}
+.ghost{font-size:13.5px;color:var(--teal)}
+.local-note{font-size:11.5px;color:var(--ink-3);margin-top:16px}
+
+.dial-wrap{border-left:1px solid var(--rule);padding-left:30px;min-width:0}
+.dial-cap{display:flex;justify-content:space-between;gap:8px;font:11px/1.4 var(--mono);color:var(--ink-3);letter-spacing:.02em}
+#dial{width:100%;max-width:330px;margin:2px auto 0;overflow:visible}
+.dial-track{fill:none;stroke:var(--rule);stroke-width:1.2}
+.dial-arc{fill:none;stroke:var(--teal);stroke-width:3.2;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
+.node{cursor:pointer;text-decoration:none}
+.node circle{fill:var(--paper-hi);stroke:var(--rule);stroke-width:1.2;transition:fill .25s,stroke .25s}
+.node text{font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--ink-2);pointer-events:none;user-select:none}
+.node:hover circle{stroke:var(--ink);stroke-width:2}
+.node:focus-visible{outline:none}
+.node:focus-visible circle{stroke:var(--signal);stroke-width:3}
+.node[data-s="1"] circle{fill:var(--signal-wash);stroke:var(--signal);stroke-width:1.5}
+.node[data-s="1"] text{fill:var(--signal)}
+.node[data-s="2"] circle{fill:var(--teal);stroke:var(--teal)}
+.node[data-s="2"] text{fill:#f7faf6}
+.dial-big{font-family:var(--serif);font-weight:700;font-size:46px;fill:var(--ink)}
+.dial-total{font-family:var(--mono);font-weight:400;font-size:15px;fill:var(--ink-3)}
+.dial-lab{font-family:var(--sans);font-size:12px;letter-spacing:.16em;fill:var(--ink-3)}
+.dial-next{font-family:var(--mono);font-size:11px;fill:var(--teal)}
+.dial-legend{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;
+  margin:2px 0 0;padding:0;font-size:11.5px;color:var(--ink-3)}
+.dial-legend li{display:flex;align-items:center;gap:5px}
+.dial-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.lg0{border:1px solid var(--rule);background:var(--paper-hi)}
+.lg1{border:1px solid var(--signal);background:var(--signal-wash)}
+.lg2{background:var(--teal)}
+.dial-foot{font-size:11px;color:var(--ink-3);text-align:center;margin-top:10px}
+
+/* ---------- 区块头 ---------- */
+.band{padding-top:52px;scroll-margin-top:78px}
+.band-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:10px 32px;border-bottom:1px solid var(--ink);padding-bottom:13px}
+.band-kicker{font:11px/1.4 var(--mono);letter-spacing:.09em;color:var(--ink-3)}
+.band h2{font-family:var(--serif);font-size:clamp(27px,3.1vw,40px);line-height:1.22;letter-spacing:-.01em;margin-top:5px}
+.band-lede{font-size:13.5px;color:var(--ink-2);line-height:1.75;max-width:31em}
+.band-body{margin-top:22px}
+
+/* ---------- 学习路径 ---------- */
+.paths{display:flex;flex-wrap:wrap;gap:7px}
+.path-tab,.pace-btn{font-size:13px;line-height:1.4;padding:6px 12px;border:1px solid var(--rule);
+  background:var(--paper-hi);border-radius:2px;cursor:pointer}
+.path-tab:hover,.pace-btn:hover{border-color:var(--ink)}
+.path-tab[aria-pressed="true"],.pace-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper-hi);border-color:var(--ink)}
+.path-tab .cnt,.pace-btn .cnt{font:11px/1 var(--mono);margin-left:6px;opacity:.62}
+.path-desc{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-top:18px}
+#pathNote{font-size:14px;line-height:1.8;color:var(--ink-2);max-width:52em}
+#pathStat{font:11.5px/1.5 var(--mono);color:var(--ink-3);white-space:nowrap}
+.path-track{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;list-style:none;margin:14px 0 0;padding:0}
+.path-track li{display:flex;align-items:center}
+.path-track li + li::before{content:"→";color:var(--ink-3);font-size:11px;margin:0 6px}
+.st{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;
+  border:1px solid var(--rule);border-radius:2px;text-decoration:none;
+  font:12px/1 var(--mono);color:var(--ink-2);background:var(--paper-hi)}
+.st:hover{border-color:var(--ink);text-decoration:none}
+.st[data-s="1"]{border-color:var(--signal);color:var(--signal);background:var(--signal-wash)}
+.st[data-s="2"]{background:var(--teal);border-color:var(--teal);color:#f7faf6}
+.path-src{font-size:11px;color:var(--ink-3);margin-top:13px}
+
+/* ---------- 模块 + 课时 ---------- */
+.module{margin-top:38px;border-top:1px solid var(--rule);padding-top:16px}
+.module:first-of-type{border-top:0;padding-top:0}
+.mod-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 18px}
+.mod-name{font-family:var(--serif);font-size:23px;line-height:1.35;letter-spacing:-.01em;display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+.mod-no{font:11px/1.4 var(--mono);letter-spacing:.08em;color:var(--teal);white-space:nowrap}
+.mod-meta{font:11.5px/1.6 var(--mono);color:var(--ink-3);white-space:nowrap}
+.mod-stat{color:var(--teal)}
+.mod-dot{margin:0 7px;color:var(--ink-3)}
+.mod-desc{font-size:13.5px;color:var(--ink-2);margin-top:4px;max-width:50em}
+.lesson{border-top:1px solid var(--rule-soft);scroll-margin-top:78px}
+.lesson.is-out{display:none}
+.les-h{margin:0}
+.les-toggle{display:grid;grid-template-columns:42px minmax(0,1fr) auto 22px;
+  grid-template-areas:"num title meta mark";align-items:center;gap:0 14px;
+  width:100%;padding:14px 2px;background:none;border:0;text-align:left;cursor:pointer}
+.les-toggle:hover{background:var(--paper-hi)}
+.les-num{grid-area:num;font:13px/1.4 var(--mono);color:var(--ink-3);border-left:2px solid transparent;padding-left:7px;align-self:stretch;display:flex;align-items:center}
+.lesson[data-state="1"] .les-num{border-left-color:var(--signal);color:var(--signal)}
+.lesson[data-state="2"] .les-num{border-left-color:var(--teal);color:var(--teal)}
+.les-tt{grid-area:title;display:block;min-width:0}
+.les-title{display:block;font-family:var(--serif);font-size:20px;line-height:1.38;font-weight:700;letter-spacing:-.01em}
+.les-sub{display:block;font-size:12.5px;line-height:1.6;color:var(--ink-3);margin-top:2px}
+.les-meta{grid-area:meta;display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;
+  justify-content:flex-end;font:11px/1.4 var(--mono);color:var(--ink-3);white-space:nowrap}
+.les-status{border:1px solid var(--rule);border-radius:2px;padding:1px 6px;font-size:10.5px}
+.lesson[data-state="1"] .les-status{border-color:var(--signal);color:var(--signal);background:var(--signal-wash)}
+.lesson[data-state="2"] .les-status{border-color:var(--teal);color:var(--teal);background:var(--teal-wash)}
+.les-station{background:var(--teal-wash);color:var(--teal);border-radius:2px;padding:1px 5px;font-size:10.5px}
+.les-mark{grid-area:mark;position:relative;width:20px;height:20px;display:block;justify-self:end}
+.les-mark::before,.les-mark::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:var(--ink-3);transform:translate(-50%,-50%)}
+.les-mark::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s ease}
+.lesson.is-open .les-mark::after{transform:translate(-50%,-50%) rotate(0deg)}
+.lesson.is-open .les-toggle{background:var(--paper-hi)}
+.les-body{display:none;padding:0 2px 26px 56px}
+.lesson.is-open .les-body{display:block}
+.les-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.85fr);
+  gap:38px;padding-top:14px;border-top:1px dashed var(--rule)}
+.lab{display:block;font:11px/1.4 var(--mono);letter-spacing:.08em;color:var(--ink-3);margin-bottom:4px}
+.outcome{font-size:15.5px;line-height:1.78;color:var(--ink)}
+.points{list-style:none;margin:15px 0 0;padding:0;counter-reset:pt}
+.points li{counter-increment:pt;position:relative;padding-left:25px;margin-top:9px;
+  font-size:14.5px;line-height:1.82;color:var(--ink-2)}
+.points li::before{content:counter(pt);position:absolute;left:0;top:.28em;width:17px;height:17px;
+  display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);
+  border-radius:50%;font:10px/1 var(--mono);color:var(--teal)}
+.points b{color:var(--ink);font-weight:600}
+.action{margin-top:16px;padding:9px 13px;border-left:2px solid var(--signal);background:var(--signal-wash);
+  font-size:13.5px;line-height:1.75}
+.action .lab{color:var(--signal)}
+.side-block + .side-block{margin-top:16px}
+.side-lab{display:block;font:11px/1.4 var(--mono);letter-spacing:.07em;color:var(--ink-3);margin-bottom:6px}
+.state-row{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.state-btn{padding:5px 11px;font-size:12px;background:var(--paper-hi);border:0;border-right:1px solid var(--rule);cursor:pointer}
+.state-btn:last-child{border-right:0}
+.state-btn:hover{background:var(--paper-lo)}
+.state-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper-hi)}
+.state-btn[data-set="1"][aria-pressed="true"]{background:var(--signal);color:#fff}
+.state-btn[data-set="2"][aria-pressed="true"]{background:var(--teal);color:#f7faf6}
+.les-links{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12.5px;line-height:1.7}
+.les-links a{white-space:nowrap}
+.ext{font-size:9px;margin-left:2px;vertical-align:.2em}
+.note{display:block;width:100%;min-height:82px;resize:vertical;padding:7px 9px;
+  background:var(--paper-hi);border:1px solid var(--rule);border-radius:2px;
+  font:13px/1.65 var(--sans);color:var(--ink)}
+.note::placeholder{color:var(--ink-3);opacity:.9}
+.note:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.has-note .note-lab::after{content:" · 已记";color:var(--teal)}
+
+/* ---------- 节奏 ---------- */
+.pace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px 40px;align-items:start}
+.pace-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pace-btn .cnt{display:none}
+#paceOut{font-size:14.5px;line-height:1.85;color:var(--ink-2);margin-top:11px}
+#paceOut b{font:600 15px/1 var(--mono);color:var(--ink)}
+.pace-note{font-size:11px;color:var(--ink-3);margin-top:8px}
+
+/* ---------- 结业自检 ---------- */
+.quiz{max-width:860px}
+.q{border:1px solid var(--rule);border-radius:2px;background:var(--paper-hi);margin:12px 0 0;padding:12px 16px 13px}
+.q legend{display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.7;font-weight:600;padding:0}
+.qn{font:11px/1.4 var(--mono);color:var(--teal);font-weight:600}
+.opts{display:grid;gap:2px;margin-top:8px}
+.opt{display:flex;align-items:flex-start;gap:8px;padding:4px 7px;border:1px solid transparent;
+  border-radius:2px;cursor:pointer;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.opt:hover{background:var(--paper)}
+.opt input{margin:.36em 0 0;accent-color:var(--teal);flex:none}
+.opt.is-picked{background:var(--teal-wash);border-color:var(--rule)}
+.quiz.is-submitted .opt{cursor:default}
+.quiz.is-submitted .opt.is-right{background:var(--teal-wash);border-color:var(--teal);color:var(--ink)}
+.quiz.is-submitted .opt.is-wrong{background:var(--signal-wash);border-color:var(--signal);color:var(--ink)}
+.exp{display:none;margin-top:9px;padding-top:8px;border-top:1px dashed var(--rule);
+  font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.exp b{font-weight:600;color:var(--ink);margin-right:8px}
+.quiz.is-submitted .exp{display:block}
+.quiz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}
+.btn{display:inline-block;font-size:13px;line-height:1.5;padding:7px 15px;border-radius:2px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper-hi);cursor:pointer}
+.btn:hover{background:var(--teal);border-color:var(--teal)}
+.btn.ghost{background:var(--paper-hi);color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{background:var(--paper-lo);border-color:var(--ink)}
+#quizMsg{font-size:12px;color:var(--signal)}
+.quiz-result{display:none;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-top:14px;
+  border-top:1px solid var(--rule);padding-top:12px}
+.quiz.is-submitted .quiz-result{display:flex}
+#quizScore{font-family:var(--serif);font-size:32px;line-height:1.2}
+#quizTier{font-size:13px;color:var(--ink-2)}
+
+/* ---------- 术语 ---------- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:0;
+  border-top:1px solid var(--rule)}
+.gloss div{padding:11px 16px 12px 0;border-bottom:1px solid var(--rule-soft)}
+.gloss dt{font-weight:600;font-size:14px;line-height:1.5}
+.gloss dd{margin:3px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+
+/* ---------- 页脚 ---------- */
+footer.foot{margin-top:54px;border-top:1px solid var(--ink);padding:20px 0 6px;font-size:12px;line-height:1.85;color:var(--ink-2)}
+footer.foot h2{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+footer.foot p + p{margin-top:8px}
+footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+.foot-edit{font-size:11px;color:var(--ink-3)}
+
+/* ---------- 中屏 / 手机 ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:38px 0 34px}
+  .dial-wrap{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:22px}
+  .dial-cap{max-width:420px;margin:0 auto}
+  #dial{max-width:300px}
+  .les-grid{grid-template-columns:1fr;gap:20px}
+  .les-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px}
+  .side-block + .side-block{margin-top:0}
+  .pace{grid-template-columns:1fr;gap:8px}
+}
+@media (max-width:640px){
+  #doc{padding:0 16px 48px}
+  .tb-in{padding:7px 12px}
+  .tb-name{display:none}
+  #edit-state{display:none}
+  .hero h1{font-size:clamp(34px,10.4vw,46px)}
+  .lede{font-size:15.5px}
+  .hero-stats span{padding:9px 13px 9px 0;margin-right:13px;font-size:11px}
+  .hero-stats b{font-size:16px}
+  .band{padding-top:40px}
+  .band h2{font-size:27px}
+  .les-toggle{grid-template-columns:30px minmax(0,1fr) 18px;
+    grid-template-areas:"num title mark" "num meta mark";gap:0 10px;padding:12px 0}
+  .les-title{font-size:18px}
+  .les-meta{justify-content:flex-start;margin-top:4px;font-size:10.5px}
+  .les-num{font-size:11.5px;padding-left:5px}
+  .les-body{padding:0 0 22px 0}
+  .les-grid{padding-top:11px}
+  .path-tab,.pace-btn{font-size:12.5px;padding:6px 10px}
+  .path-track li + li::before{display:none}
+  .path-track{gap:6px}
+  .st{width:30px;height:28px;font-size:11px}
+  .q{padding:10px 12px 11px}
+  .opt{font-size:13px}
+  .gloss div{padding-right:6px}
+  .source::before{display:none}
+}
+@media (max-width:380px){
+  .les-title{font-size:17px}
+  .hero h1{font-size:32px}
+  #toolbar button{padding:5px 8px;font-size:11px}
+  .dial-legend{gap:4px 10px;font-size:11px}
+}
+@media (hover:none){
+  .les-toggle:hover{background:none}
+  .st:hover{border-color:var(--rule)}
+  .state-btn:hover{background:var(--paper-hi)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
+
+/* ---------- 打印：纸面、摊开、无工具栏 ---------- */
+@media print{
+  @page{margin:14mm 12mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.65}
+  #toolbar,.skip,.hero-actions,.local-note,.dial-wrap,.paths,#paths,.pace,.quiz,#check,.dial-foot{display:none !important}
+  #doc{max-width:none;padding:0}
+  .hero{display:block;padding:0 0 12px;border-bottom:1pt solid #000}
+  .hero h1{font-size:28pt;margin-top:6px}
+  .lede{font-size:11pt}
+  .hero-stats{border-color:#000}
+  .band{padding-top:18px}
+  .band-head{border-bottom:1pt solid #000}
+  .band-lede,.mod-desc,.path-src{color:#222}
+  .path-src{display:none}
+  .module{margin-top:14px;break-inside:auto}
+  .module[hidden],.lesson.is-out{display:block !important}
+  .lesson{break-inside:avoid;page-break-inside:avoid;border-top:1px solid #999}
+  .les-toggle{padding:7px 0}
+  .les-body{display:block !important;padding:0 0 12px 0}
+  .les-grid{display:block;padding-top:8px}
+  .les-side{margin-top:8px}
+  .state-row,.state-block,.note-block,.note,.note-lab,.les-station,.les-mark{display:none !important}
+  .les-title{font-size:13pt}
+  .les-sub,.les-meta{font-size:9pt;color:#333}
+  .points li{font-size:10pt;line-height:1.6}
+  .action{background:none;border-left:1pt solid #000}
+  .les-links a{color:#000;text-decoration:none}
+  a{color:#000;text-decoration:none}
+  .gloss{display:block;border-top:1pt solid #000}
+  .gloss div{break-inside:avoid}
+  footer.foot{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#modules">跳到课程列表</a>
+
+<div id="toolbar" role="toolbar" aria-label="页面工具">
+  <div class="tb-in">
+    <span class="tb-logo" aria-hidden="true">回</span>
+    <span class="tb-name">AI Agent 学习工作台</span>
+    <span class="tb-prog"><b id="tbDone">0</b> / 18 已学完</span>
+    <span class="tb-spacer"></span>
+    <button type="button" id="btn-edit" aria-pressed="false">✎ 开启编辑</button>
+    <button type="button" id="btn-reset">恢复原稿</button>
+    <button type="button" id="btn-save">下载当前版</button>
+    <button type="button" id="btn-print">打印 PDF</button>
+    <span id="edit-state">改动只存在这台设备的浏览器</span>
+  </div>
+</div>
+
+<article id="doc">
+
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="source"><a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">微软官方课程 · microsoft/ai-agents-for-beginners</a><span>·</span><span>18 课 · 全中文</span></p>
+      <h1>别只读 Agent，<br>跑一遍它的回路。</h1>
+      <p class="lede">把微软《AI Agents for Beginners》的 18 课，做成一张能照着走的工作台：选一条路径，学一课、动一次手、记一句笔记。</p>
+      <div class="hero-stats">
+        <span><b>18</b>课</span>
+        <span><b>5</b>个模块</span>
+        <span><b>≈13</b>小时 建议用时</span>
+        <span><b>5</b>条学习路径</span>
+      </div>
+      <div class="hero-actions">
+        <a class="cta" id="btnContinue" href="#lesson-01" data-go="1"><span id="continueLabel">从第 01 课开始</span></a>
+        <a class="ghost" href="#paths">先选一条学习路径</a>
+      </div>
+      <p class="local-note">进度与笔记只保存在这台设备的浏览器里；不上传、不需要登录。</p>
+    </div>
+    <div class="dial-wrap">
+      <p class="dial-cap"><span>学习回路</span><span>感知 · 思考 · 行动 · 反思</span></p>
+      <svg id="dial" viewBox="0 0 360 360" role="group" aria-label="18 课学习回路"><circle class="dial-track" cx="180" cy="180" r="162"/><circle class="dial-arc" id="dialArc" cx="180" cy="180" r="162" transform="rotate(-90 180 180)" style="stroke-dasharray:1017.9 1017.9;stroke-dashoffset:1017.9"/><g class="nodes"><a class="node" href="#lesson-01" data-go="1" data-title="什么是 AI Agent？" data-s="0" aria-label="第 01 课 什么是 AI Agent？，未开始"><circle cx="180.0" cy="42.0" r="15"/><text x="180.0" y="42.0" dy="3.6" text-anchor="middle">01</text></a><a class="node" href="#lesson-02" data-go="2" data-title="探索 Agent 框架" data-s="0" aria-label="第 02 课 探索 Agent 框架，未开始"><circle cx="227.2" cy="50.3" r="15"/><text x="227.2" y="50.3" dy="3.6" text-anchor="middle">02</text></a><a class="node" href="#lesson-03" data-go="3" data-title="智能体设计原则" data-s="0" aria-label="第 03 课 智能体设计原则，未开始"><circle cx="268.7" cy="74.3" r="15"/><text x="268.7" y="74.3" dy="3.6" text-anchor="middle">03</text></a><a class="node" href="#lesson-04" data-go="4" data-title="工具使用设计模式" data-s="0" aria-label="第 04 课 工具使用设计模式，未开始"><circle cx="299.5" cy="111.0" r="15"/><text x="299.5" y="111.0" dy="3.6" text-anchor="middle">04</text></a><a class="node" href="#lesson-05" data-go="5" data-title="智能体 RAG" data-s="0" aria-label="第 05 课 智能体 RAG，未开始"><circle cx="315.9" cy="156.0" r="15"/><text x="315.9" y="156.0" dy="3.6" text-anchor="middle">05</text></a><a class="node" href="#lesson-06" data-go="6" data-title="构建可信智能体" data-s="0" aria-label="第 06 课 构建可信智能体，未开始"><circle cx="315.9" cy="204.0" r="15"/><text x="315.9" y="204.0" dy="3.6" text-anchor="middle">06</text></a><a class="node" href="#lesson-07" data-go="7" data-title="规划设计模式" data-s="0" aria-label="第 07 课 规划设计模式，未开始"><circle cx="299.5" cy="249.0" r="15"/><text x="299.5" y="249.0" dy="3.6" text-anchor="middle">07</text></a><a class="node" href="#lesson-08" data-go="8" data-title="多智能体设计模式" data-s="0" aria-label="第 08 课 多智能体设计模式，未开始"><circle cx="268.7" cy="285.7" r="15"/><text x="268.7" y="285.7" dy="3.6" text-anchor="middle">08</text></a><a class="node" href="#lesson-09" data-go="9" data-title="元认知" data-s="0" aria-label="第 09 课 元认知，未开始"><circle cx="227.2" cy="309.7" r="15"/><text x="227.2" y="309.7" dy="3.6" text-anchor="middle">09</text></a><a class="node" href="#lesson-10" data-go="10" data-title="生产中的智能体：可观测性与评估" data-s="0" aria-label="第 10 课 生产中的智能体：可观测性与评估，未开始"><circle cx="180.0" cy="318.0" r="15"/><text x="180.0" y="318.0" dy="3.6" text-anchor="middle">10</text></a><a class="node" href="#lesson-11" data-go="11" data-title="智能体协议：MCP、A2A 与 NLWeb" data-s="0" aria-label="第 11 课 智能体协议：MCP、A2A 与 NLWeb，未开始"><circle cx="132.8" cy="309.7" r="15"/><text x="132.8" y="309.7" dy="3.6" text-anchor="middle">11</text></a><a class="node" href="#lesson-12" data-go="12" data-title="上下文工程" data-s="0" aria-label="第 12 课 上下文工程，未开始"><circle cx="91.3" cy="285.7" r="15"/><text x="91.3" y="285.7" dy="3.6" text-anchor="middle">12</text></a><a class="node" href="#lesson-13" data-go="13" data-title="智能体记忆" data-s="0" aria-label="第 13 课 智能体记忆，未开始"><circle cx="60.5" cy="249.0" r="15"/><text x="60.5" y="249.0" dy="3.6" text-anchor="middle">13</text></a><a class="node" href="#lesson-14" data-go="14" data-title="探索 Microsoft Agent Framework" data-s="0" aria-label="第 14 课 探索 Microsoft Agent Framework，未开始"><circle cx="44.1" cy="204.0" r="15"/><text x="44.1" y="204.0" dy="3.6" text-anchor="middle">14</text></a><a class="node" href="#lesson-15" data-go="15" data-title="构建计算机使用 Agent（CUA）" data-s="0" aria-label="第 15 课 构建计算机使用 Agent（CUA），未开始"><circle cx="44.1" cy="156.0" r="15"/><text x="44.1" y="156.0" dy="3.6" text-anchor="middle">15</text></a><a class="node" href="#lesson-16" data-go="16" data-title="部署可扩展的 Agent" data-s="0" aria-label="第 16 课 部署可扩展的 Agent，未开始"><circle cx="60.5" cy="111.0" r="15"/><text x="60.5" y="111.0" dy="3.6" text-anchor="middle">16</text></a><a class="node" href="#lesson-17" data-go="17" data-title="创建本地 AI Agent" data-s="0" aria-label="第 17 课 创建本地 AI Agent，未开始"><circle cx="91.3" cy="74.3" r="15"/><text x="91.3" y="74.3" dy="3.6" text-anchor="middle">17</text></a><a class="node" href="#lesson-18" data-go="18" data-title="保护智能体：密码学回执" data-s="0" aria-label="第 18 课 保护智能体：密码学回执，未开始"><circle cx="132.8" cy="50.3" r="15"/><text x="132.8" y="50.3" dy="3.6" text-anchor="middle">18</text></a></g><text class="dial-big" x="180" y="168" text-anchor="middle"><tspan id="dialCount">0</tspan><tspan class="dial-total" dx="6">/ 18</tspan></text><text class="dial-lab" x="180" y="197" text-anchor="middle">已学完</text><text class="dial-next" id="dialNext" x="180" y="228" text-anchor="middle">下一课 · 01</text></svg>
+      <ul class="dial-legend" aria-label="状态图例">
+        <li><i class="lg0"></i>未开始</li>
+        <li><i class="lg1"></i>学习中</li>
+        <li><i class="lg2"></i>已学完</li>
+      </ul>
+      <p class="dial-foot">点编号直达课时　·　学完一课，点亮一格</p>
+    </div>
+  </header>
+
+  <section class="band" id="paths" aria-labelledby="pathsTitle">
+    <header class="band-head">
+      <div>
+        <p class="band-kicker">学习路径</p>
+        <h2 id="pathsTitle">先选一条路</h2>
+      </div>
+      <p class="band-lede">同一套 18 课，按目标重排。选中一条，下面只留下这条路上的课，并标出它在路径里的先后。</p>
+    </header>
+    <div class="band-body">
+      <div class="paths" role="group" aria-label="学习路径"><button type="button" class="path-tab" data-path="all" aria-pressed="true">全部课程<span class="cnt">18</span></button><button type="button" class="path-tab" data-path="found" aria-pressed="false">零基础入门<span class="cnt">6</span></button><button type="button" class="path-tab" data-path="tools" aria-pressed="false">工具型智能体<span class="cnt">4</span></button><button type="button" class="path-tab" data-path="multi" aria-pressed="false">多智能体编排<span class="cnt">4</span></button><button type="button" class="path-tab" data-path="prod" aria-pressed="false">准备上生产<span class="cnt">6</span></button><button type="button" class="path-tab" data-path="local" aria-pressed="false">本地与浏览器<span class="cnt">5</span></button></div>
+      <div class="path-desc">
+        <p id="pathNote">官方建议从 01–06 按顺序读完；之后每一课都能单独查。先建立全局地图，再按需要回头补。</p>
+        <p id="pathStat">已学 0 / 18</p>
+      </div>
+      <ol class="path-track" id="pathTrack" aria-label="当前路径顺序"><li><a class="st" data-go="1" data-s="0" href="#lesson-01" title="第 01 课">01</a></li><li><a class="st" data-go="2" data-s="0" href="#lesson-02" title="第 02 课">02</a></li><li><a class="st" data-go="3" data-s="0" href="#lesson-03" title="第 03 课">03</a></li><li><a class="st" data-go="4" data-s="0" href="#lesson-04" title="第 04 课">04</a></li><li><a class="st" data-go="5" data-s="0" href="#lesson-05" title="第 05 课">05</a></li><li><a class="st" data-go="6" data-s="0" href="#lesson-06" title="第 06 课">06</a></li><li><a class="st" data-go="7" data-s="0" href="#lesson-07" title="第 07 课">07</a></li><li><a class="st" data-go="8" data-s="0" href="#lesson-08" title="第 08 课">08</a></li><li><a class="st" data-go="9" data-s="0" href="#lesson-09" title="第 09 课">09</a></li><li><a class="st" data-go="10" data-s="0" href="#lesson-10" title="第 10 课">10</a></li><li><a class="st" data-go="11" data-s="0" href="#lesson-11" title="第 11 课">11</a></li><li><a class="st" data-go="12" data-s="0" href="#lesson-12" title="第 12 课">12</a></li><li><a class="st" data-go="13" data-s="0" href="#lesson-13" title="第 13 课">13</a></li><li><a class="st" data-go="14" data-s="0" href="#lesson-14" title="第 14 课">14</a></li><li><a class="st" data-go="15" data-s="0" href="#lesson-15" title="第 15 课">15</a></li><li><a class="st" data-go="16" data-s="0" href="#lesson-16" title="第 16 课">16</a></li><li><a class="st" data-go="17" data-s="0" href="#lesson-17" title="第 17 课">17</a></li><li><a class="st" data-go="18" data-s="0" href="#lesson-18" title="第 18 课">18</a></li></ol>
+      <p class="path-src">路径改编自官方学习指南的「Choose Your Learning Path」；每课用时为编者估算，不是官方标称。</p>
+    </div>
+  </section>
+
+  <main class="band" id="modules" aria-labelledby="modulesTitle">
+    <header class="band-head">
+      <div>
+        <p class="band-kicker">18 课 · 5 个模块</p>
+        <h2 id="modulesTitle">五段路，走完一圈</h2>
+      </div>
+      <p class="band-lede">每课压缩成三件事：学完你会什么、三个要点、一个动手任务。点标题展开；学完点「学完了」；进度与笔记自动存在本机。</p>
+    </header>
+    <div class="band-body">
+      
+<section class="module" data-mod="1" aria-label="模块一 认识智能体">
+  <header class="mod-head">
+    <h3 class="mod-name"><span class="mod-no">模块一</span>认识智能体</h3>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span>约 1 小时 40 分</p>
+  </header>
+  <p class="mod-desc">先搞清楚它是什么、谁来编排、怎样才算设计得好。</p>
+  
+<article class="lesson" id="lesson-01" data-n="1" data-minutes="30" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-01">
+      <span class="les-num">01</span>
+      <span class="les-tt"><span class="les-title">什么是 AI Agent？</span><span class="les-sub">从「会回答」到「会做事」</span></span>
+      <span class="les-meta"><span class="les-minute">30 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-01">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>说清 Agent 与聊天机器人的分界，并判断什么场景值得用 Agent。</p>
+        <ol class="points"><li><b>一句话定义</b>：Agent 是让大模型真正「做事」的完整系统——环境、感官、执行器，再配上模型、工具、记忆与知识。</li><li><b>七种类型</b>：简单反射、基于模型、目标驱动、效用驱动、学习型、分层、多智能体。</li><li><b>什么时候值得</b>：解法无法预先写死、需要多步多工具、希望随反馈越用越聪明。</li></ol>
+        <p class="action"><span class="lab">动手</span>用一句话写下你的 Agent 点子，再补一句：它能做什么，是普通聊天机器人做不到的？</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 01 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="1" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="1" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="1" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 01 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/01-intro-to-ai-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/3zgm60bXmQk" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/01-intro-to-ai-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-01">我的笔记</label>
+          <textarea class="note" id="note-01" data-note="1" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-02" data-n="2" data-minutes="45" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-02">
+      <span class="les-num">02</span>
+      <span class="les-tt"><span class="les-title">探索 Agent 框架</span><span class="les-sub">框架替你搭好了什么</span></span>
+      <span class="les-meta"><span class="les-minute">45 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-02">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>分清 Microsoft Agent Framework 与 Foundry Agent Service：循环由谁掌控，运行由谁托管。</p>
+        <ol class="points"><li><b>框架给的不只是 API</b>：模型、工具、状态、工作流、可观测性，都被做成了可复用模块。</li><li><b>Microsoft Agent Framework</b>：在你自己代码里定义 Agent 与工作流，Python / .NET 都可用。</li><li><b>Foundry Agent Service</b>：托管提示型 Agent；也可以把你自己的 Agent 代码打包成 hosted agent 部署。</li><li><b>选型先问一句</b>：编排循环由谁掌控——你的代码，还是平台？</li></ol>
+        <p class="action"><span class="lab">动手</span>对照官方「Microsoft agent types at a glance」表，替你心里的 demo 选一种形态：进程内、托管提示型，还是托管自写代码。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 02 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="2" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="2" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="2" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 02 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/02-explore-agentic-frameworks/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/ODwF-EZo_O8" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/02-explore-agentic-frameworks/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-02">我的笔记</label>
+          <textarea class="note" id="note-02" data-note="2" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-03" data-n="3" data-minutes="25" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-03">
+      <span class="les-num">03</span>
+      <span class="les-tt"><span class="les-title">智能体设计原则</span><span class="les-sub">先设计，再写第一行代码</span></span>
+      <span class="les-meta"><span class="les-minute">25 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-03">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>用「空间 · 时间 · 核心」三组原则，加透明、控制、一致三条准则，审视你的 Agent 设计。</p>
+        <ol class="points"><li><b>空间</b>：连接人，而不是替代人；随处可达，也懂得在合适时机隐身。</li><li><b>时间</b>：回望过去的历史与记忆；当下是轻轻推动而不是只会通知；面向未来持续适应。</li><li><b>核心</b>：接受不确定性，用透明和「随时能关」的控制换取信任。</li><li><b>三条准则</b>：透明（说清 AI 在哪、怎么工作）、控制（可改、可忘）、一致（跨设备、跨模态）。</li></ol>
+        <p class="action"><span class="lab">动手</span>写代码之前先画出用户旅程，标出「透明 / 控制 / 一致」各落在哪一步。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 03 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="3" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="3" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="3" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 03 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/03-agentic-design-patterns/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/m9lM8qqoOEA" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/03-agentic-design-patterns/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-03">我的笔记</label>
+          <textarea class="note" id="note-03" data-note="3" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+</section>
+
+<section class="module" data-mod="2" aria-label="模块二 工具、检索与可信">
+  <header class="mod-head">
+    <h3 class="mod-name"><span class="mod-no">模块二</span>工具、检索与可信</h3>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span>约 1 小时 55 分</p>
+  </header>
+  <p class="mod-desc">让模型接上外部世界，同时知道哪里会出错。</p>
+  
+<article class="lesson" id="lesson-04" data-n="4" data-minutes="45" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-04">
+      <span class="les-num">04</span>
+      <span class="les-tt"><span class="les-title">工具使用设计模式</span><span class="les-sub">让模型长出双手</span></span>
+      <span class="les-meta"><span class="les-minute">45 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-04">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>写出第一份合格的工具 schema，并讲清一次函数调用的完整往返。</p>
+        <ol class="points"><li><b>工具是什么</b>：Agent 能执行的代码——查数据库、调 API、跑代码、发邮件。</li><li><b>六块积木</b>：工具 schema、执行逻辑、消息处理、集成框架、错误处理与校验、状态管理。</li><li><b>一次调用</b>：模型选工具并给参数 → 你的程序执行 → 结果回填给模型。</li><li><b>好工具的样子</b>：名字清楚、职责单一、输入有类型、输出可预期、失败有退路。</li></ol>
+        <p class="action"><span class="lab">动手</span>为你的 demo 写下第一个工具：名字、用途、输入、输出，以及失败时怎么办。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 04 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="4" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="4" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="4" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 04 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/04-tool-use/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/vieRiPRx-gI" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/04-tool-use/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-04">我的笔记</label>
+          <textarea class="note" id="note-04" data-note="4" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-05" data-n="5" data-minutes="40" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-05">
+      <span class="les-num">05</span>
+      <span class="les-tt"><span class="les-title">智能体 RAG</span><span class="les-sub">不是检索一次就回答</span></span>
+      <span class="les-meta"><span class="les-minute">40 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-05">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>说清 Agentic RAG 的循环，并知道它比传统 RAG 多了什么。</p>
+        <ol class="points"><li><b>传统 RAG</b>：一条固定流水线——先检索，再生成。</li><li><b>Agentic RAG</b>：把「下一步查什么」交给模型——检索 → 评估 → 改写查询或换工具 → 够了再答。</li><li><b>会自纠错</b>：查不到就重试、换数据源；高风险或反复失败，交回给人。</li><li><b>别忘了边界</b>：检索依据、决策过程与治理都要留痕；空口答案不算数。</li></ol>
+        <p class="action"><span class="lab">动手</span>为你的 demo 选一个知识来源，并想清楚：它该怎么切、怎么召回、怎么判断「够不够」。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 05 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="5" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="5" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="5" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 05 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/05-agentic-rag/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/WcjAARvdL7I" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/05-agentic-rag/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-05">我的笔记</label>
+          <textarea class="note" id="note-05" data-note="5" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-06" data-n="6" data-minutes="30" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-06">
+      <span class="les-num">06</span>
+      <span class="les-tt"><span class="les-title">构建可信智能体</span><span class="les-sub">先想它会怎么出错</span></span>
+      <span class="les-meta"><span class="les-minute">30 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-06">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>认出五类典型威胁，并为你的 Agent 画出「先问人」的红线。</p>
+        <ol class="points"><li><b>五类威胁</b>：任务指令被改、访问关键系统、资源与服务被过量消耗、知识库被投毒、级联错误。</li><li><b>系统提示词也要迭代</b>：元系统提示 → 基础提示 → 逐轮打磨。</li><li><b>人在回路</b>：关键动作前，由人批准或叫停。</li><li><b>缓解手段</b>：输入校验、最小权限、限流、数据校验、隔离环境、重试与降级。</li></ol>
+        <p class="action"><span class="lab">动手</span>为你的 demo 写下第一条规则：出现什么情况时，Agent 必须先问过你？</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 06 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="6" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="6" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="6" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 06 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/06-building-trustworthy-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/iZKkMEGBCUQ" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/06-building-trustworthy-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-06">我的笔记</label>
+          <textarea class="note" id="note-06" data-note="6" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+</section>
+
+<section class="module" data-mod="3" aria-label="模块三 规划、协作与自省">
+  <header class="mod-head">
+    <h3 class="mod-name"><span class="mod-no">模块三</span>规划、协作与自省</h3>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span>约 2 小时 15 分</p>
+  </header>
+  <p class="mod-desc">会拆任务、会找同伴、会回头检查自己。</p>
+  
+<article class="lesson" id="lesson-07" data-n="7" data-minutes="40" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-07">
+      <span class="les-num">07</span>
+      <span class="les-tt"><span class="les-title">规划设计模式</span><span class="les-sub">把大目标拆成能检查的小任务</span></span>
+      <span class="les-meta"><span class="les-minute">40 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-07">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>把大目标拆成有结构的子任务，并让计划能随执行结果迭代。</p>
+        <ol class="points"><li><b>先写清总目标</b>，再做任务分解：机票、酒店、租车、个性化……各是一块。</li><li><b>结构化输出</b>：让规划 Agent 输出 JSON，下游才能稳定地分派与执行。</li><li><b>计划不是一次性的</b>：拿上执行结果与对话历史，重新规划下一步。</li><li><b>规划者与执行者可以分工</b>：一个负责拆分和调度，各自去做擅长的那一段。</li></ol>
+        <p class="action"><span class="lab">动手</span>为你的 demo 写一个三步计划，并说明每一步由谁来做。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 07 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="7" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="7" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="7" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 07 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/07-planning-design/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/kPfJ2BrBCMY" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/07-planning-design/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-07">我的笔记</label>
+          <textarea class="note" id="note-07" data-note="7" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-08" data-n="8" data-minutes="35" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-08">
+      <span class="les-num">08</span>
+      <span class="les-tt"><span class="les-title">多智能体设计模式</span><span class="les-sub">什么时候该分成多个 Agent</span></span>
+      <span class="les-meta"><span class="les-minute">35 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-08">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>判断是否真的需要多智能体，并从群聊、交接、协作里选一个模式。</p>
+        <ol class="points"><li><b>先问依赖</b>：子任务必须先等上一个结果（顺序），还是能各自并行扇出、最后扇入汇总？</li><li><b>三种常见模式</b>：群聊（group chat）、交接（hand-off）、协作筛选（collaborative filtering）。</li><li><b>价值在专长分工</b>：行业专家 + 技术分析 + 基本面分析，一起给出更完整的建议。</li><li><b>留下可见性</b>：谁把任务交给了谁、说了什么，都要看得见。</li></ol>
+        <p class="action"><span class="lab">动手</span>拿官方「退款流程」的例子练手：这些子任务该并行，还是一个交给下一个？</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 08 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="8" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="8" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="8" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 08 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/08-multi-agent/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/V6HpE9hZEx0" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/08-multi-agent/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-08">我的笔记</label>
+          <textarea class="note" id="note-08" data-note="8" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-09" data-n="9" data-minutes="60" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-09">
+      <span class="les-num">09</span>
+      <span class="les-tt"><span class="les-title">元认知</span><span class="les-sub">让 Agent 想一想自己怎么想</span></span>
+      <span class="les-meta"><span class="les-minute">60 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-09">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>给 Agent 加上自反思、修正检索与自我评估：让它连「做法」一起改，而不只是改答案。</p>
+        <ol class="points"><li><b>元认知 = 想自己的思考</b>：自省、适应、纠错、管理资源。</li><li><b>修正型 RAG</b>：检索不相关，就改写查询、重试或换源。</li><li><b>另外几招</b>：预加载上下文、先立目标再迭代、用 LLM 重新排序与打分。</li><li><b>最高级的是改策略</b>：发现「我挑热门的这个办法本身有毛病」，而不只是换一个结果。</li></ol>
+        <p class="action"><span class="lab">动手</span>在最终回复前给 Agent 加一步自检：有没有缺证据？有没有哪一步其实可以做得更好？</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 09 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="9" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="9" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="9" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 09 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/09-metacognition/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/His9R6gw6Ec" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/09-metacognition/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-09">我的笔记</label>
+          <textarea class="note" id="note-09" data-note="9" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+</section>
+
+<section class="module" data-mod="4" aria-label="模块四 工程化：观测、协议、上下文、记忆">
+  <header class="mod-head">
+    <h3 class="mod-name"><span class="mod-no">模块四</span>工程化：观测、协议、上下文、记忆</h3>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 4</span><span class="mod-dot">·</span>约 2 小时 30 分</p>
+  </header>
+  <p class="mod-desc">决定它被怎样看见、看到什么、记住什么。</p>
+  
+<article class="lesson" id="lesson-10" data-n="10" data-minutes="45" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-10">
+      <span class="les-num">10</span>
+      <span class="les-tt"><span class="les-title">生产中的智能体：可观测性与评估</span><span class="les-sub">从黑盒变成玻璃盒</span></span>
+      <span class="les-meta"><span class="les-minute">45 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-10">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>说清 trace / span，列出一份上线之后要盯的指标清单。</p>
+        <ol class="points"><li><b>一句话分清</b>：一次完整任务是 trace；里面每一步（模型、检索、工具）是 span。</li><li><b>要盯的指标</b>：延迟、成本、请求错误、显性反馈、隐性反馈、准确度、自动评估分数。</li><li><b>两条评估路</b>：离线评估（发布前）+ 在线评估（真实流量），两者合着看。</li><li><b>为什么值得</b>：可观测性让 Agent 从黑盒变玻璃盒——能排障、能算成本、能审计。</li></ol>
+        <p class="action"><span class="lab">动手</span>列出你的 demo 上线后要盯的四项：质量、成本、延迟、失败。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 10 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="10" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="10" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="10" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 10 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/10-ai-agents-production/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/l4TP6IyJxmQ" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-10">我的笔记</label>
+          <textarea class="note" id="note-10" data-note="10" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-11" data-n="11" data-minutes="35" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-11">
+      <span class="les-num">11</span>
+      <span class="les-tt"><span class="les-title">智能体协议：MCP、A2A 与 NLWeb</span><span class="les-sub">让工具与 Agent 说同一种话</span></span>
+      <span class="les-meta"><span class="les-minute">35 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-11">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>分清三种协议：MCP 接工具与数据，A2A 接 Agent，NLWeb 连接网站。</p>
+        <ol class="points"><li><b>MCP</b>：Host 里的 Client 与 Server 一对一连接；三个原语是工具、资源、提示词；一次接入，多种模型可用。</li><li><b>A2A</b>：Agent Card 描述能力，Agent Executor 执行，Artifact 与事件队列回传结果。</li><li><b>NLWeb</b>：让网站用自然语言被问、被读、被用。</li><li><b>标准协议解决的是复用与互联</b>：它替你省掉适配层，但不替你写好 Agent。</li></ol>
+        <p class="action"><span class="lab">动手</span>想一想你项目里的哪个集成可以换成标准协议：是接工具（MCP），还是接另一个 Agent（A2A）？</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 11 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="11" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="11" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="11" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 11 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/11-agentic-protocols/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/X-Dh9R3Opn8" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/11-agentic-protocols/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-11">我的笔记</label>
+          <textarea class="note" id="note-11" data-note="11" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-12" data-n="12" data-minutes="40" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-12">
+      <span class="les-num">12</span>
+      <span class="les-tt"><span class="les-title">上下文工程</span><span class="les-sub">这一轮该让模型看到什么</span></span>
+      <span class="les-meta"><span class="les-minute">40 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-12">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>认出四类上下文故障，并用压缩、隔离、工具裁剪来治理上下文。</p>
+        <ol class="points"><li><b>上下文不只是提示词</b>：指令、知识、工具、对话历史、用户偏好，都算。</li><li><b>四类故障</b>：上下文中毒、分心、混淆、冲突——窗口没满也可能出错。</li><li><b>治理手段</b>：摘要压缩、校验与隔离、按需加载工具（工具描述也能检索，少而准）。</li><li><b>提示词 vs 上下文</b>：前者管一组静态指令，后者管一轮又一轮的动态信息。</li></ol>
+        <p class="action"><span class="lab">动手</span>决定下一轮模型调用里，哪些信息该进、哪些该留在外面。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 12 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="12" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="12" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="12" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 12 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/12-context-engineering/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/F5zqRV7gEag" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/12-context-engineering/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-12">我的笔记</label>
+          <textarea class="note" id="note-12" data-note="12" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-13" data-n="13" data-minutes="30" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-13">
+      <span class="les-num">13</span>
+      <span class="les-tt"><span class="les-title">智能体记忆</span><span class="les-sub">记住该记的，忘掉该忘的</span></span>
+      <span class="les-meta"><span class="les-minute">30 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-13">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>分清记忆的层次，说清什么值得被记住、存在哪、什么时候该删。</p>
+        <ol class="points"><li><b>三个层次</b>：工作记忆 → 短期记忆（一次会话）→ 长期记忆（跨会话）。</li><li><b>专项类型</b>：人格记忆、工作流 / 情景记忆、实体记忆、结构化 RAG。</li><li><b>怎么存</b>：专用记忆工具（Mem0、Cognee）或用 RAG 自己来。</li><li><b>一条原则</b>：只记有用、安全、可更新、可删除的信息——不是越多越好。</li></ol>
+        <p class="action"><span class="lab">动手</span>为你的 demo 选一条「可以放心记住的偏好」当作起点。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 13 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="13" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="13" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="13" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 13 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/13-agent-memory/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/QrYbHesIxpw" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/13-agent-memory/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-13">我的笔记</label>
+          <textarea class="note" id="note-13" data-note="13" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+</section>
+
+<section class="module" data-mod="5" aria-label="模块五 框架、触达与上线">
+  <header class="mod-head">
+    <h3 class="mod-name"><span class="mod-no">模块五</span>框架、触达与上线</h3>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 5</span><span class="mod-dot">·</span>约 4 小时 15 分</p>
+  </header>
+  <p class="mod-desc">用框架搭起来，用浏览器与本地设备触达真实世界，再安全地上线。</p>
+  
+<article class="lesson" id="lesson-14" data-n="14" data-minutes="60" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-14">
+      <span class="les-num">14</span>
+      <span class="les-tt"><span class="les-title">探索 Microsoft Agent Framework</span><span class="les-sub">把 18 课的概念装进一个框架</span></span>
+      <span class="les-meta"><span class="les-minute">60 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-14">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>把前 17 课的概念装进 Microsoft Agent Framework：Agent、会话、工作流与托管。</p>
+        <ol class="points"><li><b>它是什么</b>：微软的统一框架——顺序、并发、群聊、交接、磁吸（Magentic）多种编排都覆盖。</li><li><b>面向生产的四件事</b>：OpenTelemetry 可观测性、安全、可暂停恢复的耐久性、人在环。</li><li><b>不锁死</b>：跨模型提供方、跨云，并接入 MCP / A2A 等开放标准。</li><li><b>互操作</b>：还能把已有的 LangChain / LangGraph Agent 托管到 Microsoft Foundry。</li></ol>
+        <p class="action"><span class="lab">动手</span>把你的 demo 步骤逐一映射到 MAF 的概念：Agent、工具、工作流、会话。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 14 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="14" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="14" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="14" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 14 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/14-microsoft-agent-framework/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/14-microsoft-agent-framework/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-14">我的笔记</label>
+          <textarea class="note" id="note-14" data-note="14" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-15" data-n="15" data-minutes="40" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-15">
+      <span class="les-num">15</span>
+      <span class="les-tt"><span class="les-title">构建计算机使用 Agent（CUA）</span><span class="les-sub">让 Agent 自己用浏览器</span></span>
+      <span class="les-meta"><span class="les-minute">40 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-15">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>知道什么时候让 Agent 自己探索网页，什么时候切回确定性的页面控制。</p>
+        <ol class="points"><li><b>混合架构</b>：Browser-Use Agent 负责开放导航；Playwright 负责可预期的精确操作。</li><li><b>怎么选</b>：页面结构多变、需要找元素 → 用 Agent；结构已知、要快准稳 → 用 Actor。</li><li><b>安全护栏</b>：高风险动作先让人确认；迭代时截图留档；抽取结果用 schema 校验。</li><li><b>真实案例</b>：Microsoft Project Opal 的计算机使用场景。</li></ol>
+        <p class="action"><span class="lab">动手</span>挑一个「应该先让用户确认」的浏览器任务，写下确认点。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 15 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="15" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="15" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="15" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 15 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/15-browser-use/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/15-browser-use/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-15">我的笔记</label>
+          <textarea class="note" id="note-15" data-note="15" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-16" data-n="16" data-minutes="60" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-16">
+      <span class="les-num">16</span>
+      <span class="les-tt"><span class="les-title">部署可扩展的 Agent</span><span class="les-sub">从原型到上线，变的是围着循环的八成</span></span>
+      <span class="les-meta"><span class="les-minute">60 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-16">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>讲清三种部署形态、四个扩容招式，以及 Agent 的发布生命周期。</p>
+        <ol class="points"><li><b>三种形态</b>：客户端托管、Foundry 托管 Agent（容器）、Agent 工作流（显式控制流，含审批与断点）。</li><li><b>扩容四招</b>：无状态请求（会话放外部存储）、模型路由、响应缓存、并发与背压。</li><li><b>上线不是一次性 push</b>：建 → 版本 → 离线评估 → 门禁 → 部署 → 监控 → 回归。</li><li><b>先冒烟测试</b>：花最少的钱确认「部署起来的 Agent 真能答」；「答得好不好」交给离线与在线评估。</li><li><b>变的是外围</b>：模型只占生产系统的两成，其余八成都围着这个循环转。</li></ol>
+        <p class="action"><span class="lab">动手</span>列出你的 demo 还缺哪些生产件：托管、路由、成本、评估。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 16 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="16" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="16" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="16" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 16 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/16-deploying-scalable-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/16-deploying-scalable-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-16">我的笔记</label>
+          <textarea class="note" id="note-16" data-note="16" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-17" data-n="17" data-minutes="50" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-17">
+      <span class="les-num">17</span>
+      <span class="les-tt"><span class="les-title">创建本地 AI Agent</span><span class="les-sub">在笔记本上跑一个自己的 Agent</span></span>
+      <span class="les-meta"><span class="les-minute">50 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-17">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>理解小模型的长处与短板，会用 Foundry Local + Qwen 做本地 RAG 与本地 MCP。</p>
+        <ol class="points"><li><b>小模型（SLM）的长处</b>：边界清楚的结构化任务与工具调用；不擅长开放式的多跳推理。</li><li><b>获胜策略</b>：让 SLM 负责调度，让工具干重活——读文件、搜文档、跑分析。</li><li><b>本地栈</b>：Foundry Local 的 OpenAI 兼容接口 + Qwen + 本地 RAG + 本地 MCP。</li><li><b>也可以混合</b>：敏感的部分留本地，难的部分交云端。</li></ol>
+        <p class="action"><span class="lab">动手</span>决定你的 demo 哪一部分应当留在本地跑，理由是什么。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 17 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="17" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="17" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="17" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 17 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/17-creating-local-ai-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/17-creating-local-ai-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-17">我的笔记</label>
+          <textarea class="note" id="note-17" data-note="17" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="lesson" id="lesson-18" data-n="18" data-minutes="45" data-state="0">
+  <h4 class="les-h">
+    <button type="button" class="les-toggle" aria-expanded="false" aria-controls="les-body-18">
+      <span class="les-num">18</span>
+      <span class="les-tt"><span class="les-title">保护智能体：密码学回执</span><span class="les-sub">「你说你做了」要经得起第三方验</span></span>
+      <span class="les-meta"><span class="les-minute">45 分</span><span class="les-station" hidden></span><span class="les-status">未开始</span></span>
+      <span class="les-mark" aria-hidden="true"></span>
+    </button>
+  </h4>
+  <div class="les-body" id="les-body-18">
+    <div class="les-grid">
+      <div class="les-main">
+        <p class="outcome"><span class="lab">学完你会</span>理解密码学回执怎么签、怎么验，以及它证明了什么、证明不了什么。</p>
+        <ol class="points"><li><b>要解决的问题</b>：日志谁都能改，审计者凭什么信？回执用密钥给「这一步做了什么」签名。</li><li><b>做法</b>：JSON 按 RFC 8785 规范化 → Ed25519 签名 → 附上 signature；previous_receipt_hash 把多步串成链。</li><li><b>它证明三件事</b>：哪把密钥签的、签名后有没有被改、在已验序列里的先后顺序。</li><li><b>它不证明</b>：做得对、符合政策、人类授权、真实世界产生了效果。公钥要带外信任，别信回执里自带的那把。</li></ol>
+        <p class="action"><span class="lab">动手</span>决定你 demo 里哪些动作值得签名留痕，比如付款、发邮件、改数据。</p>
+      </div>
+      <aside class="les-side">
+        <div class="side-block state-block">
+          <p class="side-lab">这门课，我</p>
+          <div class="state-row" role="group" aria-label="第 18 课的学习状态">
+            <button type="button" class="state-btn" data-set="0" data-n="18" aria-pressed="true">未开始</button>
+            <button type="button" class="state-btn" data-set="1" data-n="18" aria-pressed="false">在学</button>
+            <button type="button" class="state-btn" data-set="2" data-n="18" aria-pressed="false">学完了</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <p class="side-lab">官方资料</p>
+          <nav class="les-links" aria-label="第 18 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/18-securing-ai-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/18-securing-ai-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        </div>
+        <div class="side-block note-block">
+          <label class="side-lab note-lab" for="note-18">我的笔记</label>
+          <textarea class="note" id="note-18" data-note="18" rows="3" placeholder="一句话总结，或卡住的地方……"></textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+</section>
+    </div>
+  </main>
+
+  <section class="band pace" id="pace" aria-labelledby="paceTitle">
+    <div>
+      <p class="band-kicker">节奏</p>
+      <h2 id="paceTitle">定一个能坚持的节奏</h2>
+      <div class="pace-btns" role="group" aria-label="每天学习分钟数"><button type="button" class="pace-btn" data-pace="20" aria-pressed="false">20 分钟</button><button type="button" class="pace-btn" data-pace="30" aria-pressed="true">30 分钟</button><button type="button" class="pace-btn" data-pace="45" aria-pressed="false">45 分钟</button><button type="button" class="pace-btn" data-pace="60" aria-pressed="false">60 分钟</button></div>
+    </div>
+    <div>
+      <p id="paceOut" aria-live="polite">按每天 30 分钟：还剩 <b>18</b> 课 · 约 <b>12 小时 35 分</b>，<b>26</b> 天后学完。</p>
+      <p class="pace-note">用时为编者粗估；以你实际读课、动手的节奏为准。</p>
+    </div>
+  </section>
+
+  <section class="band quiz" id="check" aria-labelledby="checkTitle">
+    <header class="band-head">
+      <div>
+        <p class="band-kicker">结业自检 · 10 题</p>
+        <h2 id="checkTitle">走出去之前，回头对一遍</h2>
+      </div>
+      <p class="band-lede">不用背术语。全部选完再提交，提交后才会出现答案与解释。</p>
+    </header>
+    <div class="band-body quiz" id="quizForm">
+      <fieldset class="q" data-q="0" data-a="1"><legend><span class="qn">01</span>判断一个系统是不是 Agent，最关键的一条是？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q0" value="0"><span>回答得更长</span></label><label class="opt" data-v="1"><input type="radio" name="q0" value="1"><span>能调用工具，并根据结果继续下一步</span></label><label class="opt" data-v="2"><input type="radio" name="q0" value="2"><span>用了更大的模型</span></label><label class="opt" data-v="3"><input type="radio" name="q0" value="3"><span>有漂亮的界面</span></label></div><p class="exp"><b>为什么</b>第 01 课：Agent 是让大模型「真的做事」的系统——有工具、能行动、能根据环境反馈继续。</p></fieldset>
+<fieldset class="q" data-q="1" data-a="1"><legend><span class="qn">02</span>工具调用（function calling）真正发生在哪一步？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q1" value="0"><span>模型自己执行了工具代码</span></label><label class="opt" data-v="1"><input type="radio" name="q1" value="1"><span>模型挑工具、给参数；你的程序执行后，把结果回传给模型</span></label><label class="opt" data-v="2"><input type="radio" name="q1" value="2"><span>每次都由人手工写死</span></label><label class="opt" data-v="3"><input type="radio" name="q1" value="3"><span>工具直接调用模型</span></label></div><p class="exp"><b>为什么</b>第 04 课：模型负责选择与生成参数，执行是应用代码的事，结果再回填。</p></fieldset>
+<fieldset class="q" data-q="2" data-a="2"><legend><span class="qn">03</span>Agentic RAG 与普通 RAG 的区别，最准确的是？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q2" value="0"><span>用了更大的向量库</span></label><label class="opt" data-v="1"><input type="radio" name="q2" value="1"><span>每次固定检索五篇</span></label><label class="opt" data-v="2"><input type="radio" name="q2" value="2"><span>模型自己决定何时检索、查几次，并评估结果后继续</span></label><label class="opt" data-v="3"><input type="radio" name="q2" value="3"><span>不再需要检索</span></label></div><p class="exp"><b>为什么</b>第 05 课：Agentic RAG 把「下一步查什么」交给模型：循环检索、评估、改写查询。</p></fieldset>
+<fieldset class="q" data-q="3" data-a="1"><legend><span class="qn">04</span>「上下文中毒」指的是哪种情况？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q3" value="0"><span>工具太多，模型挑错了工具</span></label><label class="opt" data-v="1"><input type="radio" name="q3" value="1"><span>幻觉或错误信息进入上下文，之后被反复引用</span></label><label class="opt" data-v="2"><input type="radio" name="q3" value="2"><span>对话太长，回复变慢</span></label><label class="opt" data-v="3"><input type="radio" name="q3" value="3"><span>提示词里出现了错别字</span></label></div><p class="exp"><b>为什么</b>第 12 课：中毒 = 错误信息进入上下文并被反复引用；要校验与隔离。</p></fieldset>
+<fieldset class="q" data-q="4" data-a="3"><legend><span class="qn">05</span>下面哪一个「不是」多智能体的常见模式？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q4" value="0"><span>群聊（group chat）</span></label><label class="opt" data-v="1"><input type="radio" name="q4" value="1"><span>交接（hand-off）</span></label><label class="opt" data-v="2"><input type="radio" name="q4" value="2"><span>协作筛选（collaborative filtering）</span></label><label class="opt" data-v="3"><input type="radio" name="q4" value="3"><span>向量索引（vector index）</span></label></div><p class="exp"><b>为什么</b>第 08 课：群聊、交接、协作筛选是三种常见模式；向量索引是 RAG 的东西。</p></fieldset>
+<fieldset class="q" data-q="5" data-a="1"><legend><span class="qn">06</span>「人在回路」（human-in-the-loop）指什么？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q5" value="0"><span>让人代替模型写提示词</span></label><label class="opt" data-v="1"><input type="radio" name="q5" value="1"><span>在关键动作前暂停，由人批准或终止</span></label><label class="opt" data-v="2"><input type="radio" name="q5" value="2"><span>把人的对话记录全部存下来</span></label><label class="opt" data-v="3"><input type="radio" name="q5" value="3"><span>让用户手工调模型参数</span></label></div><p class="exp"><b>为什么</b>第 06 课：人在回路让用户能介入运行中的流程，批准或叫停。</p></fieldset>
+<fieldset class="q" data-q="6" data-a="1"><legend><span class="qn">07</span>MCP 主要解决的是哪类问题？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q6" value="0"><span>让不同模型互相聊天</span></label><label class="opt" data-v="1"><input type="radio" name="q6" value="1"><span>用统一协议把工具与数据源接到 AI 应用上</span></label><label class="opt" data-v="2"><input type="radio" name="q6" value="2"><span>替代向量数据库</span></label><label class="opt" data-v="3"><input type="radio" name="q6" value="3"><span>给 Agent 的回复打分</span></label></div><p class="exp"><b>为什么</b>第 11 课：MCP 是客户端—服务器协议，接工具与数据；接 Agent 与 Agent 的是 A2A。</p></fieldset>
+<fieldset class="q" data-q="7" data-a="1"><legend><span class="qn">08</span>上线前先跑「冒烟测试」是为了什么？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q7" value="0"><span>给模型打分排名</span></label><label class="opt" data-v="1"><input type="radio" name="q7" value="1"><span>用最便宜的第一道检查，确认部署起来的 Agent 真的能应答</span></label><label class="opt" data-v="2"><input type="radio" name="q7" value="2"><span>训练更小的模型</span></label><label class="opt" data-v="3"><input type="radio" name="q7" value="3"><span>给 Agent 加记忆</span></label></div><p class="exp"><b>为什么</b>第 16 课：冒烟测试是第一道门；「答得好不好」交给离线与在线评估。</p></fieldset>
+<fieldset class="q" data-q="8" data-a="1"><legend><span class="qn">09</span>下面哪种说法最准确？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q8" value="0"><span>上下文窗口没满，就不会出上下文问题</span></label><label class="opt" data-v="1"><input type="radio" name="q8" value="1"><span>上下文里的工具太多，模型也可能挑错工具</span></label><label class="opt" data-v="2"><input type="radio" name="q8" value="2"><span>上下文工程就是把提示词写长</span></label><label class="opt" data-v="3"><input type="radio" name="q8" value="3"><span>记忆越多，Agent 一定越聪明</span></label></div><p class="exp"><b>为什么</b>第 12 课：上下文混淆可能来自过多的候选工具；上下文工程要裁剪与按需加载。</p></fieldset>
+<fieldset class="q" data-q="9" data-a="3"><legend><span class="qn">10</span>密码学回执「不能」证明下面哪一件事？</legend><div class="opts"><label class="opt" data-v="0"><input type="radio" name="q9" value="0"><span>哪把密钥对这段内容签了名</span></label><label class="opt" data-v="1"><input type="radio" name="q9" value="1"><span>签名之后内容有没有被改</span></label><label class="opt" data-v="2"><input type="radio" name="q9" value="2"><span>在多步序列里的先后顺序</span></label><label class="opt" data-v="3"><input type="radio" name="q9" value="3"><span>Agent 的行为符合政策，或得到了人类授权</span></label></div><p class="exp"><b>为什么</b>第 18 课：回执证明归属、完整、顺序；不证明正确、合规或真实执行效果。</p></fieldset>
+      <div class="quiz-actions">
+        <button type="button" class="btn" id="quizSubmit">提交自检</button>
+        <button type="button" class="btn ghost" id="quizReset">重做一遍</button>
+        <span id="quizMsg" aria-live="polite"></span>
+      </div>
+      <div class="quiz-result">
+        <span id="quizScore">0 / 10</span>
+        <span id="quizTier"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="glossary" aria-labelledby="glossaryTitle">
+    <header class="band-head">
+      <div>
+        <p class="band-kicker">速查</p>
+        <h2 id="glossaryTitle">九个绕不开的词</h2>
+      </div>
+      <p class="band-lede">读课的时候卡住，就回来扫一眼。</p>
+    </header>
+    <div class="band-body">
+      <dl class="gloss"><div><dt>Agent</dt><dd>能让模型感知环境、调用工具并采取行动的一套系统。</dd></div><div><dt>工具调用</dt><dd>模型挑函数、给参数，你的代码执行后把结果回填给模型。</dd></div><div><dt>上下文</dt><dd>这一轮模型能看到的全部信息；上下文工程就是决定放什么、拿掉什么。</dd></div><div><dt>记忆</dt><dd>跨轮次或跨会话留下来的有用信息；存之前先问是否安全、可删。</dd></div><div><dt>RAG</dt><dd>检索增强生成：先找资料再回答；Agentic RAG 让模型自己决定查几次。</dd></div><div><dt>MCP</dt><dd>把工具和数据源接入 AI 应用的客户端—服务器协议。</dd></div><div><dt>可观测性</dt><dd>用 trace / span 看清 Agent 的每一步：做了什么、多久、多少钱。</dd></div><div><dt>人在回路</dt><dd>在关键动作前暂停，由人批准或终止。</dd></div><div><dt>回执</dt><dd>可离线验签的签名记录：证明哪把密钥在何时对什么内容签了名。</dd></div></dl>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h2>关于这份工作台</h2>
+    <p>课程内容来自 <a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">microsoft/ai-agents-for-beginners</a>（MIT 许可）。中文课文是官方 Co-op Translator 译本；本页的要点、动手任务与自检题由编者据原文压缩改写，仅供学习整理。中文译文若与原文有出入，以英文原文为准。</p>
+    <p>本页是独立的中文学习工具，不是微软官方产品。Microsoft、Microsoft Foundry 等名称是 Microsoft 的商标。</p>
+    <p>资料核对：2026 年 12 月 17 日。每课用时为编者估算，不是官方标称。已核对：18 课中文课文链接、官方学习指南与仓库当前状态。</p>
+    <p class="foot-edit">✎ 开启编辑后可直接改正文；改动 500 毫秒后存进这台设备的浏览器（键名 <code>ai-agent-workbench-v1-edits-v1</code>）。「恢复原稿」只重置正文，不动你的进度与笔记。</p>
+    <nav aria-label="官方链接">
+      <a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">官方仓库</a>
+      <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/STUDY_GUIDE.md" target="_blank" rel="noopener">官方学习指南（中文）</a>
+      <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/00-course-setup/README.md" target="_blank" rel="noopener">第 00 课 · 课程准备</a>
+      <a href="https://github.com/microsoft/ai-agents-for-beginners/tree/main/translations/zh-CN" target="_blank" rel="noopener">中文课文总目录</a>
+    </nav>
+  </footer>
+
+</article>
+
+<script>
+
+(function () {
+  'use strict';
+
+  var KEY = 'ai-agent-workbench-v1';
+  var KEY_EDITS = 'ai-agent-workbench-v1-edits-v1';
+  var TOTAL = 18;
+  var PATHS = {"all": {"seq": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "desc": "官方建议从 01–06 按顺序读完；之后每一课都能单独查。先建立全局地图，再按需要回头补。", "label": "完整 18 课"}, "found": {"seq": [1, 2, 3, 4, 5, 6], "desc": "先弄懂 Agent 是什么、框架怎么选、设计怎么做，再把工具、检索与可信这三块地基补齐。", "label": "零基础入门"}, "tools": {"seq": [4, 5, 7, 14], "desc": "从工具使用起步，补上检索与规划，再用 Microsoft Agent Framework 把零件装成系统。", "label": "工具型智能体"}, "multi": {"seq": [8, 7, 9, 11], "desc": "先看多智能体怎么协作，再回头补规划与自省，最后用 MCP / A2A / NLWeb 把边界打通。", "label": "多智能体编排"}, "prod": {"seq": [6, 10, 12, 13, 16, 18], "desc": "从可信与可观测起步，经过上下文、记忆与部署扩展，最后用密码学回执把安全补上。", "label": "准备上生产"}, "local": {"seq": [17, 4, 5, 11, 15], "desc": "用本地小模型起步，补齐工具、RAG 与协议，最后让 Agent 学会用浏览器。", "label": "本地与浏览器"}};
+  var doc = document.getElementById('doc');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function qs(sel, root) { return (root || document).querySelector(sel); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function lessonEl(n) { return document.getElementById('lesson-' + pad(n)); }
+
+  var state = (function () {
+    var def = { progress: {}, notes: {}, path: 'all', pace: 30, quiz: {}, quizSubmitted: false };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return def;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return def;
+      if (o.progress && typeof o.progress === 'object') {
+        Object.keys(o.progress).forEach(function (k) {
+          var v = +o.progress[k];
+          if (v === 1 || v === 2) def.progress[k] = v;
+        });
+      }
+      if (o.notes && typeof o.notes === 'object') {
+        Object.keys(o.notes).forEach(function (k) {
+          if (typeof o.notes[k] === 'string') def.notes[k] = o.notes[k];
+        });
+      }
+      if (typeof o.path === 'string' && PATHS[o.path]) def.path = o.path;
+      if (+o.pace === 20 || +o.pace === 30 || +o.pace === 45 || +o.pace === 60) def.pace = +o.pace;
+      if (o.quiz && typeof o.quiz === 'object') {
+        Object.keys(o.quiz).forEach(function (k) {
+          var v = +o.quiz[k];
+          if (v >= 0 && v <= 3) def.quiz[k] = v;
+        });
+      }
+      def.quizSubmitted = !!o.quizSubmitted;
+      return def;
+    } catch (err) { return def; }
+  })();
+
+  var saveTimer = null;
+  function saveState() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) {} }
+  function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 250); }
+
+  function hydrateNotes() {
+    qsa('textarea.note').forEach(function (ta) {
+      var n = ta.getAttribute('data-note');
+      ta.value = state.notes[n] || '';
+      var el = lessonEl(+n);
+      if (el) el.classList.toggle('has-note', !!ta.value.trim());
+    });
+  }
+
+  function countDone() {
+    var c = 0;
+    for (var i = 1; i <= TOTAL; i++) if (state.progress[i] === 2) c++;
+    return c;
+  }
+
+  function nextInfo() {
+    var seq = (PATHS[state.path] || PATHS.all).seq;
+    var i, j;
+    for (i = 0; i < seq.length; i++) if ((state.progress[seq[i]] || 0) !== 2) return { n: seq[i], mode: 'path' };
+    for (j = 1; j <= TOTAL; j++) if ((state.progress[j] || 0) !== 2) return { n: j, mode: 'all' };
+    return { n: 1, mode: 'review' };
+  }
+
+  function renderLessons() {
+    qsa('.lesson').forEach(function (el) {
+      var n = +el.getAttribute('data-n');
+      var s = state.progress[n] || 0;
+      el.setAttribute('data-state', String(s));
+      var lab = qs('.les-status', el);
+      if (lab) lab.textContent = s === 2 ? '已学完' : s === 1 ? '学习中' : '未开始';
+      qsa('.state-btn', el).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(+b.getAttribute('data-set') === s));
+      });
+      el.classList.toggle('has-note', !!(state.notes[n] || '').trim());
+    });
+  }
+
+  function renderDial() {
+    var done = countDone();
+    var arc = document.getElementById('dialArc');
+    if (arc) {
+      var r = +arc.getAttribute('r');
+      var c = 2 * Math.PI * r;
+      arc.style.strokeDasharray = c + ' ' + c;
+      arc.style.strokeDashoffset = String(c * (1 - done / TOTAL));
+    }
+    var cnt = document.getElementById('dialCount');
+    if (cnt) cnt.textContent = String(done);
+    var nx = document.getElementById('dialNext');
+    if (nx) nx.textContent = done === TOTAL ? '18 课已学完' : '下一课 · ' + pad(nextInfo().n);
+    qsa('.node').forEach(function (a) {
+      var n = +a.getAttribute('data-go');
+      var s = state.progress[n] || 0;
+      a.setAttribute('data-s', String(s));
+      a.setAttribute('aria-label', '第 ' + pad(n) + ' 课 ' + (a.getAttribute('data-title') || '') + '，' +
+        (s === 2 ? '已学完' : s === 1 ? '学习中' : '未开始'));
+    });
+    var tb = document.getElementById('tbDone');
+    if (tb) tb.textContent = String(done);
+  }
+
+  function renderContinue() {
+    var info = nextInfo();
+    var done = countDone();
+    var btn = document.getElementById('btnContinue');
+    var lab = document.getElementById('continueLabel');
+    var text;
+    if (done === 0) text = '从第 01 课开始';
+    else if (done === TOTAL) text = '全部学完 · 复习第 01 课';
+    else if (info.mode === 'path') text = '继续学习 · 第 ' + pad(info.n) + ' 课';
+    else if (info.mode === 'all') text = '这条路径走完了 · 接着学第 ' + pad(info.n) + ' 课';
+    else text = '继续学习 · 第 ' + pad(info.n) + ' 课';
+    if (lab) lab.textContent = text;
+    if (btn) btn.setAttribute('href', '#lesson-' + pad(info.n));
+    if (btn) btn.setAttribute('data-go', String(info.n));
+  }
+
+  function renderModules() {
+    qsa('.module').forEach(function (m) {
+      var ls = qsa('.lesson', m);
+      var d = 0;
+      ls.forEach(function (l) { if (state.progress[+l.getAttribute('data-n')] === 2) d++; });
+      var st = qs('.mod-stat', m);
+      if (st) st.textContent = '已学 ' + d + ' / ' + ls.length;
+    });
+  }
+
+  function renderPath() {
+    var p = PATHS[state.path] || PATHS.all;
+    qsa('.path-tab').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-path') === state.path));
+    });
+    var note = document.getElementById('pathNote');
+    if (note) note.textContent = p.desc;
+    var stat = document.getElementById('pathStat');
+    if (stat) {
+      var d = 0;
+      p.seq.forEach(function (n) { if (state.progress[n] === 2) d++; });
+      stat.textContent = (state.path === 'all' ? '已学 ' : '本路径已学 ') + d + ' / ' + p.seq.length;
+    }
+    var track = document.getElementById('pathTrack');
+    if (track) {
+      var h = '';
+      p.seq.forEach(function (n) {
+        h += '<li><a class="st" data-go="' + n + '" data-s="' + (state.progress[n] || 0) +
+          '" href="#lesson-' + pad(n) + '" title="第 ' + pad(n) + ' 课">' + pad(n) + '</a></li>';
+      });
+      track.innerHTML = h;
+    }
+    qsa('.lesson').forEach(function (el) {
+      var n = +el.getAttribute('data-n');
+      var idx = p.seq.indexOf(n);
+      var inPath = idx >= 0;
+      el.classList.toggle('is-out', !inPath);
+      var stel = qs('.les-station', el);
+      if (stel) {
+        if (inPath && state.path !== 'all') {
+          stel.hidden = false;
+          stel.textContent = '路径第 ' + (idx + 1) + ' 站';
+        } else {
+          stel.hidden = true;
+          stel.textContent = '';
+        }
+      }
+    });
+    qsa('.module').forEach(function (m) {
+      m.hidden = qsa('.lesson:not(.is-out)', m).length === 0;
+    });
+  }
+
+  function fmtMin(m) {
+    var h = Math.floor(m / 60), mm = m % 60;
+    if (h && mm) return h + ' 小时 ' + mm + ' 分';
+    if (h) return h + ' 小时';
+    return mm + ' 分';
+  }
+
+  function renderPace() {
+    qsa('.pace-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(+b.getAttribute('data-pace') === state.pace));
+    });
+    var out = document.getElementById('paceOut');
+    if (!out) return;
+    var rem = 0, cnt = 0;
+    qsa('.lesson').forEach(function (el) {
+      if ((state.progress[+el.getAttribute('data-n')] || 0) !== 2) {
+        rem += +el.getAttribute('data-minutes') || 0;
+        cnt++;
+      }
+    });
+    if (cnt === 0) {
+      out.innerHTML = '18 课已全部学完。换一个节奏，从错题和笔记里再走一圈。';
+      return;
+    }
+    var days = Math.ceil(rem / state.pace);
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    var dateStr = d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+    out.innerHTML = '按每天 ' + state.pace + ' 分钟：还剩 <b>' + cnt + '</b> 课 · 约 <b>' + fmtMin(rem) +
+      '</b>，<b>' + days + '</b> 天后学完，预计 <b>' + dateStr + '</b>。';
+  }
+
+  function renderQuiz() {
+    var quiz = document.getElementById('quizForm');
+    if (!quiz) return;
+    var submitted = !!state.quizSubmitted;
+    quiz.classList.toggle('is-submitted', submitted);
+    var qsEls = qsa('.q', quiz);
+    var correctCount = 0;
+    qsEls.forEach(function (fs) {
+      var i = +fs.getAttribute('data-q');
+      var correct = +fs.getAttribute('data-a');
+      var chosen = state.quiz[i];
+      if (chosen === correct) correctCount++;
+      qsa('.opt', fs).forEach(function (lab) {
+        var v = +lab.getAttribute('data-v');
+        var inp = qs('input', lab);
+        if (inp) { inp.checked = (chosen === v); inp.disabled = submitted; }
+        lab.classList.toggle('is-picked', chosen === v);
+        lab.classList.toggle('is-right', submitted && v === correct);
+        lab.classList.toggle('is-wrong', submitted && chosen === v && v !== correct);
+      });
+    });
+    var score = document.getElementById('quizScore');
+    var tier = document.getElementById('quizTier');
+    if (score) score.textContent = correctCount + ' / ' + qsEls.length;
+    if (tier) {
+      var t;
+      if (correctCount === qsEls.length) t = '满分。回路接上了——去动手搭一个吧。';
+      else if (correctCount >= 8) t = '答得不错。错的题回到对应课再看一眼。';
+      else if (correctCount >= 5) t = '过了半程。把错题对应的课再翻一遍。';
+      else t = '别急，这说明还没读进去。回到 01–06 慢慢来。';
+      tier.textContent = t;
+    }
+  }
+
+  function renderAll() {
+    renderLessons();
+    renderDial();
+    renderContinue();
+    renderModules();
+    renderPath();
+    renderPace();
+    renderQuiz();
+  }
+
+  /* ---------- 恢复本机编辑稿 ---------- */
+  var originalDoc = doc.innerHTML;
+  try {
+    var savedEdits = localStorage.getItem(KEY_EDITS);
+    if (savedEdits) doc.innerHTML = savedEdits;
+  } catch (err) {}
+
+  hydrateNotes();
+  renderAll();
+
+  function openLesson(n, scroll) {
+    var el = lessonEl(n);
+    if (!el) return;
+    if (el.classList.contains('is-out')) {
+      state.path = 'all';
+      saveState();
+      renderPath();
+      renderContinue();
+    }
+    if (!el.classList.contains('is-open')) {
+      el.classList.add('is-open');
+      var tg = qs('.les-toggle', el);
+      if (tg) tg.setAttribute('aria-expanded', 'true');
+    }
+    if (scroll !== false) {
+      if (el.scrollIntoView) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      try { history.replaceState(null, '', '#lesson-' + pad(n)); } catch (err) {}
+    }
+  }
+
+  var firstHash = /^#lesson-(\d{1,2})$/.exec(location.hash || '');
+  if (firstHash) {
+    var hn = +firstHash[1];
+    if (hn >= 1 && hn <= TOTAL) {
+      openLesson(hn, false);
+      window.setTimeout(function () {
+        var el = lessonEl(hn);
+        if (el && el.scrollIntoView) el.scrollIntoView();
+      }, 40);
+    }
+  }
+  window.addEventListener('hashchange', function () {
+    var m = /^#lesson-(\d{1,2})$/.exec(location.hash || '');
+    if (m) openLesson(+m[1], true);
+  });
+
+  /* ---------- 交互（全部委托，恢复编辑稿后仍然有效） ---------- */
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('editing')) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var go = t.closest('[data-go]');
+    if (go) {
+      e.preventDefault();
+      openLesson(+go.getAttribute('data-go'), true);
+      return;
+    }
+
+    var tg = t.closest('.les-toggle');
+    if (tg) {
+      var les = tg.closest('.lesson');
+      var isOpen = les.classList.toggle('is-open');
+      tg.setAttribute('aria-expanded', String(isOpen));
+      return;
+    }
+
+    var sb = t.closest('.state-btn');
+    if (sb) {
+      state.progress[+sb.getAttribute('data-n')] = +sb.getAttribute('data-set');
+      saveState();
+      renderAll();
+      return;
+    }
+
+    var pt = t.closest('.path-tab');
+    if (pt) { state.path = pt.getAttribute('data-path'); saveState(); renderAll(); return; }
+
+    var pb = t.closest('.pace-btn');
+    if (pb) { state.pace = +pb.getAttribute('data-pace'); saveState(); renderPace(); return; }
+
+    if (t.closest('#quizSubmit')) {
+      var total = qsa('#quizForm .q').length;
+      var answered = 0;
+      qsa('#quizForm .q').forEach(function (fs) {
+        if (state.quiz[+fs.getAttribute('data-q')] !== undefined) answered++;
+      });
+      var msg = document.getElementById('quizMsg');
+      if (answered < total) {
+        if (msg) msg.textContent = '还有 ' + (total - answered) + ' 题没选，先把它们选完。';
+        return;
+      }
+      if (msg) msg.textContent = '';
+      state.quizSubmitted = true;
+      saveState();
+      renderQuiz();
+      return;
+    }
+
+    if (t.closest('#quizReset')) {
+      state.quiz = {};
+      state.quizSubmitted = false;
+      saveState();
+      var msg2 = document.getElementById('quizMsg');
+      if (msg2) msg2.textContent = '';
+      renderQuiz();
+      return;
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (!inp || !inp.name || !/^q\d+$/.test(inp.name)) return;
+    if (state.quizSubmitted) return;
+    state.quiz[+inp.name.slice(1)] = +inp.value;
+    saveState();
+    var msg = document.getElementById('quizMsg');
+    if (msg) msg.textContent = '';
+    renderQuiz();
+  });
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('note')) return;
+    var n = t.getAttribute('data-note');
+    state.notes[n] = t.value;
+    var el = lessonEl(+n);
+    if (el) el.classList.toggle('has-note', !!t.value.trim());
+    saveSoon();
+  });
+
+  window.addEventListener('pagehide', function () { if (saveTimer) saveState(); });
+
+  /* ---------- 可编辑交付基线 ---------- */
+  var btnEdit = document.getElementById('btn-edit');
+  var btnRestore = document.getElementById('btn-reset');
+  var btnDownload = document.getElementById('btn-save');
+  var btnPrint = document.getElementById('btn-print');
+  var editState = document.getElementById('edit-state');
+  var editOn = false;
+  var editTimer = null;
+
+  function setEditMode(on) {
+    editOn = !!on;
+    if (editOn) doc.setAttribute('contenteditable', 'true');
+    else doc.removeAttribute('contenteditable');
+    document.body.classList.toggle('editing', editOn);
+    if (btnEdit) {
+      btnEdit.textContent = editOn ? '✓ 完成编辑' : '✎ 开启编辑';
+      btnEdit.setAttribute('aria-pressed', String(editOn));
+    }
+    if (editState) {
+      editState.textContent = editOn ? '编辑中 · 改动会自动存到这台设备' : '改动只存在这台设备的浏览器';
+    }
+  }
+
+  if (btnEdit) btnEdit.addEventListener('click', function () {
+    setEditMode(!editOn);
+    if (!editOn) { try { localStorage.setItem(KEY_EDITS, doc.innerHTML); } catch (err) {} }
+  });
+
+  doc.addEventListener('input', function () {
+    if (!document.body.classList.contains('editing')) return;
+    clearTimeout(editTimer);
+    editTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY_EDITS, doc.innerHTML); } catch (err) {}
+    }, 500);
+  });
+
+  if (btnRestore) btnRestore.addEventListener('click', function () {
+    setEditMode(false);
+    doc.innerHTML = originalDoc;
+    try { localStorage.removeItem(KEY_EDITS); } catch (err) {}
+    hydrateNotes();
+    renderAll();
+  });
+
+  if (btnDownload) btnDownload.addEventListener('click', function () {
+    var clone = doc.cloneNode(true);
+    clone.removeAttribute('contenteditable');
+    qsa('[contenteditable]', clone).forEach(function (n) { n.removeAttribute('contenteditable'); });
+    qsa('textarea', clone).forEach(function (ta) {
+      var live = document.getElementById(ta.id);
+      if (live) ta.textContent = live.value;
+    });
+    qsa('.lesson', clone).forEach(function (l) {
+      l.classList.remove('is-out');
+      l.classList.add('is-open');
+    });
+    qsa('.module', clone).forEach(function (m) { m.removeAttribute('hidden'); });
+    qsa('.les-toggle', clone).forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+    var style = document.getElementById('page-style');
+    var css = style ? style.textContent : '';
+    var html = '<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>AI Agent 学习工作台</title>\n<style>' + css + '</style>\n</head>\n<body>' +
+      clone.outerHTML + '\n</body>\n</html>';
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'AI-Agent-学习工作台.html';
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  });
+
+  if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+})();
+
+</script>
+</body>
+</html>
