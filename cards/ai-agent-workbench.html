@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Agent 学习工作台 · 18 课全中文</title>
-<meta name="description" content="基于微软 ai-agents-for-beginners 18 课的纯中文学习工作台：5 条学习路径、18 课要点与动手任务、进度打卡、随手笔记、节奏计算与 10 题结业自检。">
+<title>AI Agent 学习工作台 · 学测练一体 · 微软 18 课</title>
+<meta name="description" content="微软 ai-agents-for-beginners 18 课的中文一体化学习平台：18 篇内嵌讲义、18 道随堂小试、10 题结业自检、6 个可动手的实验、5 条学习路径、进度与笔记。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2710%27%20fill%3D%27%230b5a45%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2721%27%20fill%3D%27none%27%20stroke%3D%27%23f4f5ef%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2711%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2753%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2732%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%2732%27%20r%3D%274.5%27%20fill%3D%27%23f4f5ef%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%277%27%20fill%3D%27%23c2571f%27%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="../assets/frame.css">
@@ -279,6 +279,104 @@ footer.foot p + p{margin-top:8px}
 footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 .foot-edit{font-size:11px;color:var(--ink-3)}
 
+
+/* ---------- 学 · 测 · 试 导航 ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:30px}
+.flow a{display:flex;align-items:center;gap:14px;padding:14px 20px;border-right:1px solid var(--rule-soft);text-decoration:none;color:var(--ink)}
+.flow a:first-child{padding-left:0}
+.flow a:last-child{border-right:0}
+.flow a:hover{background:var(--paper-hi)}
+.flow-word{font-family:var(--serif);font-size:42px;line-height:1;color:var(--teal);flex:none}
+.flow-tt{display:block;min-width:0}
+.flow-tt b{display:block;font-size:13.5px;line-height:1.5}
+.flow-tt span{display:block;font-size:11.5px;line-height:1.55;color:var(--ink-3);margin-top:2px}
+
+/* ---------- 内嵌讲义 + 随堂小试 ---------- */
+.points-lab{margin-top:16px;margin-bottom:0}
+.guide{margin-top:18px;padding-top:13px;border-top:1px solid var(--rule-soft)}
+.guide p{font-size:14.5px;line-height:1.95;color:var(--ink-2);margin-top:10px}
+.guide p.lab{margin-top:0}
+.mq{margin-top:18px;padding:12px 14px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-hi)}
+.mq-q{font-size:14.5px;font-weight:600;line-height:1.65}
+.mq-k{display:inline-block;font:600 10.5px/1.3 var(--mono);letter-spacing:.06em;color:var(--teal);border:1px solid var(--teal);padding:1px 5px;border-radius:2px;margin-right:8px;vertical-align:.1em}
+.mq-opts{display:grid;gap:4px;margin-top:8px}
+.mq-opt{display:flex;align-items:flex-start;gap:6px;width:100%;text-align:left;background:var(--paper-hi);border:1px solid transparent;border-radius:2px;padding:5px 7px;font-size:13px;line-height:1.65;cursor:pointer;color:var(--ink-2)}
+.mq-opt::before{content:"○";font-size:11px;color:var(--ink-3);line-height:1.7;flex:none}
+.mq-opt:hover{border-color:var(--rule);background:var(--paper)}
+.mq-opt.is-picked{border-color:var(--ink)}
+.mq-opt.is-no{border-color:var(--signal);background:var(--signal-wash);color:var(--ink)}
+.mq-opt.is-no::before{content:"✗";color:var(--signal)}
+.mq-opt.is-ok{border-color:var(--teal);background:var(--teal-wash);color:var(--ink)}
+.mq-opt.is-ok::before{content:"✓";color:var(--teal)}
+.mq-opt:disabled{cursor:default}
+.mq-retry{display:none;margin-top:6px;font-size:12px;color:var(--signal)}
+.mq.is-wrong .mq-retry{display:block}
+.mq-exp{display:none;margin-top:8px;padding-top:7px;border-top:1px dashed var(--rule);font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.mq.is-right .mq-exp{display:block}
+.mq-exp b{color:var(--teal);margin-right:6px}
+
+/* ---------- 课时里的「去实验」入口 ---------- */
+.trial{display:block;text-decoration:none;border:1px solid var(--rule);border-left:2px solid var(--signal);background:var(--signal-wash);padding:8px 10px;border-radius:2px}
+.trial b{display:block;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.trial span{display:block;font-size:11px;color:var(--signal);margin-top:2px}
+.trial:hover{border-color:var(--signal)}
+
+/* ---------- 实验台 ---------- */
+.sim{border:1px solid var(--rule);border-radius:3px;background:var(--paper-hi);padding:18px 22px 14px;margin-top:16px;scroll-margin-top:78px}
+.sim.is-flash{animation:simflash 1.3s ease-out 1}
+@keyframes simflash{0%{outline:2px solid var(--signal);outline-offset:3px}100%{outline:2px solid transparent;outline-offset:3px}}
+.sim-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sim-no{font:11px/1.4 var(--mono);color:var(--signal);letter-spacing:.04em;white-space:nowrap}
+.sim h3{font-family:var(--serif);font-size:22px;line-height:1.3}
+.sim-covers{font:11px/1.5 var(--mono);color:var(--ink-3);margin-left:auto;white-space:nowrap}
+.sim-intro{font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:5px;max-width:60em}
+.sim-stage{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule)}
+.sim-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.sim-progress{font:11px/1.5 var(--mono);color:var(--ink-3);letter-spacing:.02em}
+.sim-goal{font-size:14px;line-height:1.7;font-weight:600;padding:8px 12px;border-left:2px solid var(--teal);background:var(--teal-wash);margin-top:5px}
+.sim-ctx{font-size:13.5px;line-height:1.8;color:var(--ink-2);margin-top:8px}
+.sim-q{font-size:14px;font-weight:600;margin-top:12px;line-height:1.65}
+.sim-opts{display:grid;gap:5px;margin-top:6px}
+.sim-opt{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:7px 11px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-hi);font-size:13.5px;line-height:1.7;cursor:pointer}
+.sim-opt:hover{border-color:var(--ink)}
+.sim-opt.is-wrong{border-color:var(--signal);background:var(--signal-wash)}
+.sim-idx{font:11px/1.4 var(--mono);color:var(--ink-3);flex:none;padding-top:.35em}
+.sim-feedback{margin-top:9px;padding:8px 11px;border-left:2px solid var(--signal);background:var(--signal-wash);font-size:13px;line-height:1.75}
+.sim-feedback.good{border-left-color:var(--teal);background:var(--teal-wash)}
+.sim-log{list-style:none;margin:11px 0 0;padding:0;border-top:1px dashed var(--rule);padding-top:8px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.sim-log li{padding-left:16px;position:relative;margin-top:3px}
+.sim-log li::before{content:"↳";position:absolute;left:0;color:var(--teal)}
+.sim-note{font-size:12px;color:var(--ink-3);margin-top:8px}
+.sim code{font-family:var(--mono);font-size:.92em;background:var(--paper-lo);padding:0 3px;border-radius:2px}
+.tool-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px 26px;margin-top:8px}
+.sim-field{display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.5;color:var(--ink-3);margin-top:8px}
+.sim-field select,.sim-field input{font:13px/1.5 var(--sans);color:var(--ink);background:var(--paper-hi);border:1px solid var(--rule);border-radius:2px;padding:5px 7px;width:100%}
+.sim-field select:focus,.sim-field input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.sim-schema{font-size:12.5px;color:var(--ink-2);border-left:2px solid var(--rule);padding:2px 10px;margin-top:8px}
+.sim-code{font:12px/1.65 var(--mono);background:var(--ink);color:#e9efe8;padding:10px 12px;border-radius:2px;white-space:pre-wrap;word-break:break-word;overflow-x:auto;margin-top:6px}
+.hit-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.hit-list li{border:1px solid var(--rule);border-radius:2px;padding:7px 10px;background:var(--paper-hi);font-size:12.5px;line-height:1.65}
+.hit-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hit-score{font:11px/1.4 var(--mono);color:var(--teal);white-space:nowrap}
+.hit-bar{display:block;height:3px;background:var(--rule-soft);margin:4px 0 5px}
+.hit-bar i{display:block;height:3px;background:var(--teal)}
+.ctx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:7px;margin-top:8px}
+.card-sel{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-hi);cursor:pointer;font-size:12px;line-height:1.55}
+.card-sel input{margin:.25em 0 0;accent-color:var(--teal);flex:none}
+.card-sel b{display:block;font-size:12.5px;color:var(--ink)}
+.card-sel.is-on{border-color:var(--teal);background:var(--teal-wash)}
+.card-sel.is-off{opacity:.45;cursor:default}
+.gate-list{display:grid;gap:5px;margin-top:8px}
+.gate-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:7px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-hi);font-size:13px}
+.gate-t{line-height:1.6}
+.gate-btns{display:flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden;flex:none}
+.gate-btn{border:0;border-right:1px solid var(--rule);background:var(--paper-hi);padding:4px 9px;font-size:11.5px;cursor:pointer}
+.gate-btn:last-child{border-right:0}
+.gate-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper-hi)}
+.gate-row.is-right{border-color:var(--teal)}
+.gate-row.is-wrong{border-color:var(--signal)}
+.gate-hint{grid-column:1/-1;font-size:12px;color:var(--ink-3);line-height:1.6}
+
 /* ---------- 中屏 / 手机 ---------- */
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:26px;padding:38px 0 34px}
@@ -289,6 +387,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
   .les-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px}
   .side-block + .side-block{margin-top:0}
   .pace{grid-template-columns:1fr;gap:8px}
+  .tool-grid{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:640px){
   #doc{padding:0 16px 48px}
@@ -316,6 +415,13 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
   .opt{font-size:13px}
   .gloss div{padding-right:6px}
   .source::before{display:none}
+  .flow{grid-template-columns:1fr}
+  .flow a{border-right:0;border-bottom:1px solid var(--rule-soft);padding:12px 0}
+  .flow a:last-child{border-bottom:0}
+  .flow-word{font-size:34px}
+  .sim{padding:14px 14px 12px}
+  .sim-covers{margin-left:0;flex-basis:100%}
+  .sim h3{font-size:20px}
 }
 @media (max-width:380px){
   .les-title{font-size:17px}
@@ -355,7 +461,13 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
   .les-body{display:block !important;padding:0 0 12px 0}
   .les-grid{display:block;padding-top:8px}
   .les-side{margin-top:8px}
-  .state-row,.state-block,.note-block,.note,.note-lab,.les-station,.les-mark{display:none !important}
+  .state-row,.state-block,.note-block,.note,.note-lab,.les-station,.les-mark,.trial-block{display:none !important}
+  .mq{break-inside:avoid;page-break-inside:avoid}
+  .guide p{font-size:9.5pt}
+  .flow{display:none !important}
+  .sim{break-inside:auto;page-break-inside:auto}
+  .sim-stage{display:block !important}
+  .sim-bar{display:none !important}
   .les-title{font-size:13pt}
   .les-sub,.les-meta{font-size:9pt;color:#333}
   .points li{font-size:10pt;line-height:1.6}
@@ -390,17 +502,18 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
   <header class="hero">
     <div class="hero-copy">
       <p class="source"><a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">微软官方课程 · microsoft/ai-agents-for-beginners</a><span>·</span><span>18 课 · 全中文</span></p>
-      <h1>别只读 Agent，<br>跑一遍它的回路。</h1>
-      <p class="lede">把微软《AI Agents for Beginners》的 18 课，做成一张能照着走的工作台：选一条路径，学一课、动一次手、记一句笔记。</p>
+      <h1>学完就测，<br>测完就试。</h1>
+      <p class="lede">微软《AI Agents for Beginners》18 课的中文一体化学习平台：内嵌讲义、随堂小试、可动手的模拟实验——不用跳走，也不用装环境。</p>
       <div class="hero-stats">
         <span><b>18</b>课</span>
         <span><b>5</b>个模块</span>
-        <span><b>≈13</b>小时 建议用时</span>
-        <span><b>5</b>条学习路径</span>
+        <span><b>6</b>个实验</span>
+        <span><b>28</b>道题</span>
       </div>
       <div class="hero-actions">
         <a class="cta" id="btnContinue" href="#lesson-01" data-go="1"><span id="continueLabel">从第 01 课开始</span></a>
         <a class="ghost" href="#paths">先选一条学习路径</a>
+        <a class="ghost" href="#labs">直接去实验台</a>
       </div>
       <p class="local-note">进度与笔记只保存在这台设备的浏览器里；不上传、不需要登录。</p>
     </div>
@@ -415,6 +528,21 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
       <p class="dial-foot">点编号直达课时　·　学完一课，点亮一格</p>
     </div>
   </header>
+
+  <nav class="flow" aria-label="学、测、试，都在这一页">
+    <a href="#modules">
+      <span class="flow-word">学</span>
+      <span class="flow-tt"><b>18 课内嵌讲义</b><span>概念、案例、要点——点开就在页内读。</span></span>
+    </a>
+    <a href="#check">
+      <span class="flow-word">测</span>
+      <span class="flow-tt"><b>18 道随堂小试 + 10 题结业自检</b><span>学一课测一课；最后再来一次综合自检。</span></span>
+    </a>
+    <a href="#labs">
+      <span class="flow-word">试</span>
+      <span class="flow-tt"><b>6 个可动手的实验</b><span>回路、工具、检索、上下文、闸门、回执。</span></span>
+    </a>
+  </nav>
 
   <section class="band" id="paths" aria-labelledby="pathsTitle">
     <header class="band-head">
@@ -441,14 +569,14 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
         <p class="band-kicker">18 课 · 5 个模块</p>
         <h2 id="modulesTitle">五段路，走完一圈</h2>
       </div>
-      <p class="band-lede">每课压缩成三件事：学完你会什么、三个要点、一个动手任务。点标题展开；学完点「学完了」；进度与笔记自动存在本机。</p>
+      <p class="band-lede">每课内嵌：三条要点、一段讲义、一道随堂小试。点标题展开；学完点「学完了」。读和测都不离开这一页，原文链接只在页脚备查。</p>
     </header>
     <div class="band-body">
       
 <section class="module" data-mod="1" aria-label="模块一 认识智能体">
   <header class="mod-head">
     <h3 class="mod-name"><span class="mod-no">模块一</span>认识智能体</h3>
-    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span>约 1 小时 40 分</p>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span><span class="mod-mini">小试 0 / 3</span><span class="mod-dot">·</span>约 1 小时 40 分</p>
   </header>
   <p class="mod-desc">先搞清楚它是什么、谁来编排、怎样才算设计得好。</p>
   
@@ -465,8 +593,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>说清 Agent 与聊天机器人的分界，并判断什么场景值得用 Agent。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>一句话定义</b>：Agent 是让大模型真正「做事」的完整系统——环境、感官、执行器，再配上模型、工具、记忆与知识。</li><li><b>七种类型</b>：简单反射、基于模型、目标驱动、效用驱动、学习型、分层、多智能体。</li><li><b>什么时候值得</b>：解法无法预先写死、需要多步多工具、希望随反馈越用越聪明。</li></ol>
-        <p class="action"><span class="lab">动手</span>用一句话写下你的 Agent 点子，再补一句：它能做什么，是普通聊天机器人做不到的？</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>先看一个对比。你问聊天机器人「帮我订明天去东京的机票」，它最多给你一段订票建议。换成 Agent：它能看你的日历、调用航班搜索、比较价格，再在得到你确认后真的下单。差别不在于回答更长，而在于它能改变外部世界。</p><p>课程把 Agent 拆成三个部件：环境（它在哪工作）、感官（它怎么读状态）、执行器（它怎么动手）；再给大模型配上工具、记忆与知识，就成了一个能行动的系统。它也分很多种：简单反射、基于模型、目标驱动、效用驱动、学习型、分层、多智能体。</p><p>但别把所有问题都交给 Agent。步骤无法预先写死、要跨多步调用多个工具、并且能从反馈里持续变好——这三条是你该考虑 Agent 的信号；否则一次普通的提示词可能更便宜、更可控。</p>
+        </div>
+        <div class="mq" data-mq="1" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>下面哪种情况最该考虑用 Agent？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">只需要把一句话翻译成英文</button><button type="button" class="mq-opt" data-v="1">步骤要跑几个工具，而且得根据返回结果决定下一步</button><button type="button" class="mq-opt" data-v="2">手头已有固定脚本，一字不差地执行</button><button type="button" class="mq-opt" data-v="3">只要一段固定格式的文案</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 01 课：多步、依赖工具结果、路径不固定，才是 Agent 的舒适区。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>用一句话写下你的 Agent 点子，再补一句：它能做什么，是普通聊天机器人做不到的？</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -477,9 +616,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="1" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 01 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/01-intro-to-ai-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/3zgm60bXmQk" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/01-intro-to-ai-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-loop" data-lab-link="loop"><b>实验 01 · 跑一圈 Agent 回路</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-01">我的笔记</label>
@@ -502,8 +641,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>分清 Microsoft Agent Framework 与 Foundry Agent Service：循环由谁掌控，运行由谁托管。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>框架给的不只是 API</b>：模型、工具、状态、工作流、可观测性，都被做成了可复用模块。</li><li><b>Microsoft Agent Framework</b>：在你自己代码里定义 Agent 与工作流，Python / .NET 都可用。</li><li><b>Foundry Agent Service</b>：托管提示型 Agent；也可以把你自己的 Agent 代码打包成 hosted agent 部署。</li><li><b>选型先问一句</b>：编排循环由谁掌控——你的代码，还是平台？</li></ol>
-        <p class="action"><span class="lab">动手</span>对照官方的「Microsoft Agent 类型一览」表，替你心里的 demo 选一种形态：进程内 Agent、托管提示型 Agent，还是托管自写代码的 Agent。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>为什么需要框架？自己从头写也行，但你会反复解决同样的事：怎么把工具描述给模型、怎么存会话、怎么记录每一步、怎么把多个 Agent 串起来。框架把这些做成积木。</p><p>微软的两条线要分清：Microsoft Agent Framework（MAF）是开发框架，你在自己的代码里定义 Agent、工具与工作流，编排归你；Foundry Agent Service 是托管平台，可以托管提示型 Agent（模型、指令、工具就够的），也可以运行你自己代码的托管 Agent。</p><p>再加一个选择维度：这个 Agent 只活在你的进程里，还是一个独立服务？只做 demo，进程内够了；要给团队用、要身份与伸缩，就看托管平台。先选形态，再写代码。</p>
+        </div>
+        <div class="mq" data-mq="2" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>关于 Microsoft Agent Framework 与 Foundry Agent Service，哪种说法对？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">MAF 是托管服务，Foundry 是开源代码库</button><button type="button" class="mq-opt" data-v="1">MAF 让你在代码里编排 Agent；Foundry 提供托管的运行方式</button><button type="button" class="mq-opt" data-v="2">两者只是 SQL 和 NoSQL 的差别</button><button type="button" class="mq-opt" data-v="3">MAF 只能用于本地，不能用于云端</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 02 课：MAF 是自己代码里的框架；Foundry 是托管平台（提示型 Agent，或托管自写代码的 Agent）。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>对照官方的「Microsoft Agent 类型一览」表，替你心里的 demo 选一种形态：进程内 Agent、托管提示型 Agent，还是托管自写代码的 Agent。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -514,9 +664,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="2" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 02 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/02-explore-agentic-frameworks/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/ODwF-EZo_O8" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/02-explore-agentic-frameworks/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-loop" data-lab-link="loop"><b>实验 01 · 跑一圈 Agent 回路</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-02">我的笔记</label>
@@ -539,8 +689,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>用「空间 · 时间 · 核心」三组原则，加透明、控制、一致三条准则，审视你的 Agent 设计。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>空间</b>：连接人，而不是替代人；随处可达，也懂得在合适时机隐身。</li><li><b>时间</b>：回望过去的历史与记忆；当下是轻轻推动而不是只会通知；面向未来持续适应。</li><li><b>核心</b>：接受不确定性，用透明和「随时能关」的控制换取信任。</li><li><b>三条准则</b>：透明（说清 AI 在哪、怎么工作）、控制（可改、可忘）、一致（跨设备、跨模态）。</li></ol>
-        <p class="action"><span class="lab">动手</span>写代码之前先画出用户旅程，标出「透明 / 控制 / 一致」各落在哪一步。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>设计一个 Agent，先想它与人、与世界的关系。课程给了三组原则：空间、时间、核心。</p><p>空间：Agent 是来连接人的，不是替人做主的。它应该处处可达，但在不需要它的时候安静退到背景里。时间：它记得过去，知道此刻什么时候该轻轻推一把，而不是只会弹通知；也会随你而变。核心：接受它的不确定性，同时用透明和控制换来信任。</p><p>落到实现是三条准则：透明（用户知道 AI 在哪、怎么工作、有什么限制），控制（可改偏好、可看与删数据），一致（同一行为在各端一致）。动手前先画用户旅程，把这三条标上去。</p>
+        </div>
+        <div class="mq" data-mq="3" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>「透明、控制、一致」这三条，属于哪个主题下的实现准则？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">工具 schema 设计</button><button type="button" class="mq-opt" data-v="1">Agent 设计原则</button><button type="button" class="mq-opt" data-v="2">上下文压缩</button><button type="button" class="mq-opt" data-v="3">密码学回执</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 03 课：三组设计原则（空间、时间、核心）落到实现上，就是透明、控制、一致。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>写代码之前先画出用户旅程，标出「透明 / 控制 / 一致」各落在哪一步。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -551,9 +712,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="3" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 03 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/03-agentic-design-patterns/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/m9lM8qqoOEA" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/03-agentic-design-patterns/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-loop" data-lab-link="loop"><b>实验 01 · 跑一圈 Agent 回路</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-03">我的笔记</label>
@@ -568,7 +729,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 <section class="module" data-mod="2" aria-label="模块二 工具、检索与可信">
   <header class="mod-head">
     <h3 class="mod-name"><span class="mod-no">模块二</span>工具、检索与可信</h3>
-    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span>约 1 小时 55 分</p>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span><span class="mod-mini">小试 0 / 3</span><span class="mod-dot">·</span>约 1 小时 55 分</p>
   </header>
   <p class="mod-desc">让模型接上外部世界，同时知道哪里会出错。</p>
   
@@ -585,8 +746,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>写出第一份合格的工具 schema，并讲清一次函数调用的完整往返。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>工具是什么</b>：Agent 能执行的代码——查数据库、调 API、跑代码、发邮件。</li><li><b>六块积木</b>：工具 schema、执行逻辑、消息处理、集成框架、错误处理与校验、状态管理。</li><li><b>一次调用</b>：模型选工具并给参数 → 你的程序执行 → 结果回填给模型。</li><li><b>好工具的样子</b>：名字清楚、职责单一、输入有类型、输出可预期、失败有退路。</li></ol>
-        <p class="action"><span class="lab">动手</span>为你的 demo 写下第一个工具：名字、用途、输入、输出，以及失败时怎么办。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>工具就是 Agent 能执行的函数：查数据库、调 API、算一道题、发一封邮件。大模型不会自己「运行代码」，它会输出一个结构化的调用请求——选哪个工具、参数填什么；你的程序负责执行，再把结果放回对话。</p><p>把这件事做好需要六块积木：工具 schema（名字、用途、参数和类型）、执行逻辑、消息处理、集成框架、错误处理与校验、状态管理。</p><p>一个能被模型选对、又能安全执行的工具，通常名字清楚、职责单一、输入有类型、输出可预期、失败有退路。先替你自己的 demo 写一个：它叫什么、收什么、回什么、出错了怎么办。</p>
+        </div>
+        <div class="mq" data-mq="4" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>一次函数调用（工具调用）中，真正执行工具代码的是谁？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">大模型</button><button type="button" class="mq-opt" data-v="1">你的应用代码 / 运行时</button><button type="button" class="mq-opt" data-v="2">用户</button><button type="button" class="mq-opt" data-v="3">数据库</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 04 课：模型产出「调哪个工具、给什么参数」；执行是应用的责任，结果再回填给模型。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>为你的 demo 写下第一个工具：名字、用途、输入、输出，以及失败时怎么办。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -597,9 +769,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="4" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 04 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/04-tool-use/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/vieRiPRx-gI" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/04-tool-use/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-tool" data-lab-link="tool"><b>实验 02 · 拼一次工具调用</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-04">我的笔记</label>
@@ -622,8 +794,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>说清 Agentic RAG 的循环，并知道它比传统 RAG 多了什么。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>传统 RAG</b>：一条固定流水线——先检索，再生成。</li><li><b>Agentic RAG</b>：把「下一步查什么」交给模型——检索 → 评估 → 改写查询或换工具 → 够了再答。</li><li><b>会自纠错</b>：查不到就重试、换数据源；高风险或反复失败，交回给人。</li><li><b>别忘了边界</b>：检索依据、决策过程与治理都要留痕；空口答案不算数。</li></ol>
-        <p class="action"><span class="lab">动手</span>为你的 demo 选一个知识来源，并想清楚：它该怎么切、怎么召回、怎么判断「够不够」。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>RAG 的老套路是「先检索，再生成」：流程固定，一次召回到位就作答。Agentic RAG 把主线交给模型：它可以自己判断下一步查什么、查几次、要不要换工具。</p><p>典型循环是：模型发问 → 调向量检索、SQL 或搜索 → 看结果够不够 → 不够就改写查询、换数据源 → 够了再答。课程里叫它 maker-checker：一边产出，一边核对。</p><p>它也会失败。检索不到时要能自纠错，高风险场景要敢于交回给人；所有检索依据和决策过程要留下痕迹，才能被审计。自主不是放飞，边界要提前画好。</p>
+        </div>
+        <div class="mq" data-mq="5" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>Agentic RAG 相比传统 RAG，多了什么？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">更多的向量数据库</button><button type="button" class="mq-opt" data-v="1">由模型决定查什么、查几次，并评估结果后继续</button><button type="button" class="mq-opt" data-v="2">更长的提示词</button><button type="button" class="mq-opt" data-v="3">完全不用外部数据</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 05 课：Agentic RAG 把检索的决策交给模型：循环检索、评估、改写。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>为你的 demo 选一个知识来源，并想清楚：它该怎么切、怎么召回、怎么判断「够不够」。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -634,9 +817,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="5" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 05 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/05-agentic-rag/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/WcjAARvdL7I" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/05-agentic-rag/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-rag" data-lab-link="rag"><b>实验 03 · 让检索自己纠错</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-05">我的笔记</label>
@@ -659,8 +842,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>认出五类典型威胁，并为你的 Agent 画出「先问人」的红线。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>五类威胁</b>：任务指令被改、访问关键系统、资源与服务被过量消耗、知识库被投毒、级联错误。</li><li><b>系统提示词也要迭代</b>：元系统提示 → 基础提示 → 逐轮打磨。</li><li><b>人在回路</b>：关键动作前，由人批准或叫停。</li><li><b>缓解手段</b>：输入校验、最小权限、限流、数据校验、隔离环境、重试与降级。</li></ol>
-        <p class="action"><span class="lab">动手</span>为你的 demo 写下第一条规则：出现什么情况时，Agent 必须先问过你？</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>顺风顺水的 demo 不需要安全，上线才需要。先看威胁：有人改你的指令、Agent 手里有它不该有的系统权限、工具被刷爆、知识库被投毒，或者一个错误顺着工具链一路放大。</p><p>缓解手段和威胁一一对应：输入校验、最小权限、限流、定期验证数据、隔离沙盒、重试与降级。系统提示词也不是写一次就完，而是从「元系统提示」到基础提示，再逐轮迭代。</p><p>最后是人：在关键动作前停下来，由人批准或叫停——「人在回路」。你现在就能做的一件小事：为你的 Agent 写下第一条红线，告诉它在什么情况下必须先问过你。</p>
+        </div>
+        <div class="mq" data-mq="6" data-a="0">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>下列哪一项属于「人在回路」（human-in-the-loop）？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">在关键动作前暂停，由人批准或叫停</button><button type="button" class="mq-opt" data-v="1">让人代替模型写系统提示词</button><button type="button" class="mq-opt" data-v="2">把全部聊天记录永久保存</button><button type="button" class="mq-opt" data-v="3">让用户手工调模型温度</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 06 课：人在回路让用户能介入运行中的流程，批准或终止。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>为你的 demo 写下第一条规则：出现什么情况时，Agent 必须先问过你？</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -671,9 +865,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="6" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 06 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/06-building-trustworthy-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/iZKkMEGBCUQ" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/06-building-trustworthy-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-approval" data-lab-link="approval"><b>实验 05 · 按下审批闸门</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-06">我的笔记</label>
@@ -688,7 +882,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 <section class="module" data-mod="3" aria-label="模块三 规划、协作与自省">
   <header class="mod-head">
     <h3 class="mod-name"><span class="mod-no">模块三</span>规划、协作与自省</h3>
-    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span>约 2 小时 15 分</p>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 3</span><span class="mod-dot">·</span><span class="mod-mini">小试 0 / 3</span><span class="mod-dot">·</span>约 2 小时 15 分</p>
   </header>
   <p class="mod-desc">会拆任务、会找同伴、会回头检查自己。</p>
   
@@ -705,8 +899,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>把大目标拆成有结构的子任务，并让计划能随执行结果迭代。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>先写清总目标</b>，再做任务分解：机票、酒店、租车、个性化……各是一块。</li><li><b>结构化输出</b>：让规划 Agent 输出 JSON，下游才能稳定地分派与执行。</li><li><b>计划不是一次性的</b>：拿上执行结果与对话历史，重新规划下一步。</li><li><b>规划者与执行者可以分工</b>：一个负责拆分和调度，各自去做擅长的那一段。</li></ol>
-        <p class="action"><span class="lab">动手</span>为你的 demo 写一个三步计划，并说明每一步由谁来做。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>要让 Agent 做复杂的事，先给它一个清楚的总目标，再拆。课程用「三天行程」举例：一个目标 → 机票、酒店、租车、个性化几个子任务。</p><p>拆完之后要有结构化输出：让规划器吐 JSON，每个子任务带名字、说明与负责方，下游 Agent 或代码才能接着做。</p><p>计划不是一张一次写好的死表。执行结果回来了，就把当前状态和新信息带进去，再规划下一步。规划者和执行者也常分成不同角色：一个负责拆与调度，其他各自干擅长的一段。</p>
+        </div>
+        <div class="mq" data-mq="7" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>为什么规划 Agent 最好输出结构化结果（例如 JSON）？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">这样看起来专业</button><button type="button" class="mq-opt" data-v="1">下游 Agent 或代码才能稳定地理解、分派和执行</button><button type="button" class="mq-opt" data-v="2">JSON 比中文更准确</button><button type="button" class="mq-opt" data-v="3">可以让模型少说话</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 07 课：结构化输出是分派与执行的前提。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>为你的 demo 写一个三步计划，并说明每一步由谁来做。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -717,9 +922,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="7" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 07 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/07-planning-design/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/kPfJ2BrBCMY" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/07-planning-design/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-loop" data-lab-link="loop"><b>实验 01 · 跑一圈 Agent 回路</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-07">我的笔记</label>
@@ -742,8 +947,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>判断是否真的需要多智能体，并从群聊、交接、协作里选一个模式。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>先问依赖</b>：子任务必须先等上一个结果（顺序），还是能各自并行扇出、最后扇入汇总？</li><li><b>三种常见模式</b>：群聊（group chat）、交接（hand-off）、协作筛选（collaborative filtering）。</li><li><b>价值在专长分工</b>：行业专家 + 技术分析 + 基本面分析，一起给出更完整的建议。</li><li><b>留下可见性</b>：谁把任务交给了谁、说了什么，都要看得见。</li></ol>
-        <p class="action"><span class="lab">动手</span>拿官方「退款流程」的例子练手：这些子任务该并行，还是一个交给下一个？</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>多智能体不是默认答案。先问：子任务之间有没有依赖？必须等上一个结果的，用顺序；彼此独立、可以同时开工的，用并行扇出，最后扇入汇总。</p><p>三种常见协作模式：群聊（多个 Agent 在同一对话里发言）、交接（做完一段交给下一位）、协作筛选（各凭专长给建议，例如行业专家 + 技术分析师 + 基本面分析师一起看一只股票）。</p><p>好处是分工与专长，代价是复杂度和失控的风险——所以一定要有可见性：谁把任务交给了谁、说了什么，都要记录。试着拿「退款流程」这个课后题做一次拆分。</p>
+        </div>
+        <div class="mq" data-mq="8" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>子任务之间互不依赖，可以同时做，然后汇总结果——这是什么编排思路？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">顺序依赖</button><button type="button" class="mq-opt" data-v="1">并行扇出 / 扇入汇总</button><button type="button" class="mq-opt" data-v="2">交接</button><button type="button" class="mq-opt" data-v="3">生成后校验</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 08 课：有依赖用顺序；互不依赖可以并行扇出，最后扇入汇总。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>拿官方「退款流程」的例子练手：这些子任务该并行，还是一个交给下一个？</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -754,9 +970,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="8" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 08 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/08-multi-agent/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/V6HpE9hZEx0" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/08-multi-agent/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-approval" data-lab-link="approval"><b>实验 05 · 按下审批闸门</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-08">我的笔记</label>
@@ -779,8 +995,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>给 Agent 加上自反思、修正检索与自我评估：让它连「做法」一起改，而不只是改答案。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>元认知 = 想自己的思考</b>：自省、适应、纠错、管理资源。</li><li><b>修正型 RAG</b>：检索不相关，就改写查询、重试或换源。</li><li><b>另外几招</b>：预加载上下文、先立目标再迭代、用 LLM 重新排序与打分。</li><li><b>最高级的是改策略</b>：发现「我挑热门的这个办法本身有毛病」，而不只是换一个结果。</li></ol>
-        <p class="action"><span class="lab">动手</span>在最终回复前给 Agent 加一步自检：有没有缺证据？有没有哪一步其实可以做得更好？</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>元认知是「想自己的思考」：我为什么这样选？有没有更好的路？我是不是在某一步一直犯错？放进 Agent 里，就是自省、适应、纠错、管理资源。</p><p>课程给出了几种可落地的手法：修正型 RAG（检索不相关就改写查询或换源）、预先加载上下文、先立目标再迭代、用 LLM 对候选结果重新打分。</p><p>更高一层的自省不是改答案，而是改策略：比如发现「每次我都按热度挑景点，怪不得用户总说太挤」，那就换决策方法。给 Agent 加上「结束前自检一步」，是最便宜的起点。</p>
+        </div>
+        <div class="mq" data-mq="9" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>「修正型 RAG」属于哪种能力？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">更快的向量检索</button><button type="button" class="mq-opt" data-v="1">对检索结果的自我评估与纠正</button><button type="button" class="mq-opt" data-v="2">一种加密算法</button><button type="button" class="mq-opt" data-v="3">一种部署方式</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 09 课：检索不相关就改写查询、重试或换源，属于元认知 / 自纠错。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>在最终回复前给 Agent 加一步自检：有没有缺证据？有没有哪一步其实可以做得更好？</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -791,9 +1018,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="9" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 09 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/09-metacognition/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/His9R6gw6Ec" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/09-metacognition/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-loop" data-lab-link="loop"><b>实验 01 · 跑一圈 Agent 回路</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-09">我的笔记</label>
@@ -808,7 +1035,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 <section class="module" data-mod="4" aria-label="模块四 工程化：观测、协议、上下文、记忆">
   <header class="mod-head">
     <h3 class="mod-name"><span class="mod-no">模块四</span>工程化：观测、协议、上下文、记忆</h3>
-    <p class="mod-meta"><span class="mod-stat">已学 0 / 4</span><span class="mod-dot">·</span>约 2 小时 30 分</p>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 4</span><span class="mod-dot">·</span><span class="mod-mini">小试 0 / 4</span><span class="mod-dot">·</span>约 2 小时 30 分</p>
   </header>
   <p class="mod-desc">决定它被怎样看见、看到什么、记住什么。</p>
   
@@ -825,8 +1052,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>说清 trace / span，列出一份上线之后要盯的指标清单。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>一句话分清</b>：一次完整任务是 trace；里面每一步（模型、检索、工具）是 span。</li><li><b>要盯的指标</b>：延迟、成本、请求错误、显性反馈、隐性反馈、准确度、自动评估分数。</li><li><b>两条评估路</b>：离线评估（发布前）+ 在线评估（真实流量），两者合着看。</li><li><b>为什么值得</b>：可观测性让 Agent 从黑盒变玻璃盒——能排障、能算成本、能审计。</li></ol>
-        <p class="action"><span class="lab">动手</span>列出你的 demo 上线后要盯的四项：质量、成本、延迟、失败。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>Agent 在 demo 里出错，你盯着看就知道问题在哪；上线后，你只能靠观测。课程用 trace 与 span 来组织：一次完整任务是 trace，里面每个模型调用、检索、工具调用是一段 span。</p><p>要盯的量：延迟、成本、请求错误、用户的显性反馈（点赞、评分）与隐性反馈（反复追问、点重试）、准确度，以及自动评估的分数。</p><p>评估分两条路：发布前做离线评估，上线后看真实流量上的在线评估；两条路合起来看。可观测性把 Agent 从黑盒变成玻璃盒——能排障，也能算账，还能审计。</p>
+        </div>
+        <div class="mq" data-mq="10" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>要知道一次投诉处理中，哪个工具调用最耗时、花了多少钱，应该看什么？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">最终回复的长度</button><button type="button" class="mq-opt" data-v="1">trace 里的 span：每一步的耗时与成本</button><button type="button" class="mq-opt" data-v="2">系统提示词的字数</button><button type="button" class="mq-opt" data-v="3">模型的参数量</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 10 课：trace 是端到端任务，span 是其中一步；延迟与成本都可以在 span 上量。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>列出你的 demo 上线后要盯的四项：质量、成本、延迟、失败。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -837,9 +1075,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="10" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 10 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/10-ai-agents-production/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/l4TP6IyJxmQ" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-loop" data-lab-link="loop"><b>实验 01 · 跑一圈 Agent 回路</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-10">我的笔记</label>
@@ -862,8 +1100,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>分清三种协议：MCP 接工具与数据，A2A 接 Agent，NLWeb 连接网站。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>MCP</b>：Host 里的 Client 与 Server 一对一连接；三个原语是工具、资源、提示词；一次接入，多种模型可用。</li><li><b>A2A</b>：Agent Card 描述能力，Agent Executor 执行，Artifact 与事件队列回传结果。</li><li><b>NLWeb</b>：让网站用自然语言被问、被读、被用。</li><li><b>标准协议解决的是复用与互联</b>：它替你省掉适配层，但不替你写好 Agent。</li></ol>
-        <p class="action"><span class="lab">动手</span>想一想你项目里的哪个集成可以换成标准协议：是接工具（MCP），还是接另一个 Agent（A2A）？</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>当每个应用都要接工具、接别的 Agent，就需要协议。MCP（Model Context Protocol）是客户端—服务器架构：Host 里的 Client 和 Server 一对一连接；Server 暴露三样原语——工具、资源、提示词。接一次，多种模型都能用。</p><p>A2A（Agent-to-Agent）管的是 Agent 与 Agent：每方用 Agent Card 描述自己会什么，由 Agent Executor 执行，再以 Artifact 和事件队列交换结果。</p><p>NLWeb 管网站：让网页也可以被自然语言提问。三者不是替代关系：MCP 接工具，A2A 接同伴，NLWeb 连接网站。标准协议省掉的是适配层，不是你的 Agent 本身。</p>
+        </div>
+        <div class="mq" data-mq="11" data-a="0">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>MCP 的三个核心原语是哪三个？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">工具、资源、提示词</button><button type="button" class="mq-opt" data-v="1">Agent Card、Executor、Artifact</button><button type="button" class="mq-opt" data-v="2">Host、Client、Server</button><button type="button" class="mq-opt" data-v="3">检索、生成、评估</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 11 课：MCP Server 暴露工具、资源（只读数据）与提示词；Host、Client、Server 是角色。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>想一想你项目里的哪个集成可以换成标准协议：是接工具（MCP），还是接另一个 Agent（A2A）？</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -874,9 +1123,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="11" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 11 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/11-agentic-protocols/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/X-Dh9R3Opn8" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/11-agentic-protocols/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-tool" data-lab-link="tool"><b>实验 02 · 拼一次工具调用</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-11">我的笔记</label>
@@ -899,8 +1148,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>认出四类上下文故障，并用压缩、隔离、工具裁剪来治理上下文。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>上下文不只是提示词</b>：指令、知识、工具、对话历史、用户偏好，都算。</li><li><b>四类故障</b>：上下文中毒、分心、混淆、冲突——窗口没满也可能出错。</li><li><b>治理手段</b>：摘要压缩、校验与隔离、按需加载工具（工具描述也能检索，少而准）。</li><li><b>提示词 vs 上下文</b>：前者管一组静态指令，后者管一轮又一轮的动态信息。</li></ol>
-        <p class="action"><span class="lab">动手</span>决定下一轮模型调用里，哪些信息该进、哪些该留在外面。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>把上下文理解成「这一轮模型能看到的全部信息」：指令、知识、工具、对话历史、用户偏好。提示词工程管的是那一段静态指令，上下文工程管的是一轮又一轮的动态选择。</p><p>上下文窗口有限，出错不一定等到塞满。四类典型故障：中毒（错误信息被反复引用）、分心（历史太长，抓不住眼前的问题）、混淆（工具或内容太多，选错）、冲突（不同来源互相矛盾）。</p><p>对应手段也很朴素：压缩总结、校验并隔离可疑信息、按需加载工具（工具描述也可以做检索，少而准）、冲突时明确优先级。每次调用前问自己：这些信息，对下一步真的必要吗？</p>
+        </div>
+        <div class="mq" data-mq="12" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>「上下文混淆」最可能因为什么发生？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">窗口太大，回复变快</button><button type="button" class="mq-opt" data-v="1">候选工具或内容太多，模型挑错</button><button type="button" class="mq-opt" data-v="2">提示词里有错别字</button><button type="button" class="mq-opt" data-v="3">模型参数量太小</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 12 课：上下文混淆常来自过多的候选工具或内容；要按需加载、帮模型聚焦。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>决定下一轮模型调用里，哪些信息该进、哪些该留在外面。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -911,9 +1171,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="12" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 12 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/12-context-engineering/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/F5zqRV7gEag" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/12-context-engineering/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-context" data-lab-link="context"><b>实验 04 · 给上下文做取舍</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-12">我的笔记</label>
@@ -936,8 +1196,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>分清记忆的层次，说清什么值得被记住、存在哪、什么时候该删。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>三个层次</b>：工作记忆 → 短期记忆（一次会话）→ 长期记忆（跨会话）。</li><li><b>专项类型</b>：人格记忆、工作流 / 情景记忆、实体记忆、结构化 RAG。</li><li><b>怎么存</b>：专用记忆工具（Mem0、Cognee）或用 RAG 自己来。</li><li><b>一条原则</b>：只记有用、安全、可更新、可删除的信息——不是越多越好。</li></ol>
-        <p class="action"><span class="lab">动手</span>为你的 demo 选一条「可以放心记住的偏好」当作起点。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>记忆分层次：工作记忆是当前这件任务的草稿纸；短期记忆是一次会话的上下文；长期记忆跨会话，记得你的偏好、过去发生的事。</p><p>课程还列了几种专项记忆：人格（它是谁）、工作流 / 情景（上次这件事怎么做的）、实体（记住人、地点、物），以及结构化 RAG。</p><p>实现上可以用专用记忆工具（Mem0、Cognee），也可以自己拿 RAG 存。但原则只有一条：只记有用、安全、可更新、可删除的信息——记忆不是越多越好，隐私也不是免费的。</p>
+        </div>
+        <div class="mq" data-mq="13" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>哪一条最符合这门课对 Agent 记忆的建议？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">记得越多越好，方便以后用</button><button type="button" class="mq-opt" data-v="1">只记有用、安全、可以更新和删除的信息</button><button type="button" class="mq-opt" data-v="2">把所有聊天记录永久保存</button><button type="button" class="mq-opt" data-v="3">有了长期记忆就不用 RAG</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 13 课：记忆不是越多越好；只存有用、安全、可维护的信息。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>为你的 demo 选一条「可以放心记住的偏好」当作起点。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -948,9 +1219,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="13" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 13 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/13-agent-memory/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://youtu.be/QrYbHesIxpw" target="_blank" rel="noopener">配套视频<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/13-agent-memory/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-context" data-lab-link="context"><b>实验 04 · 给上下文做取舍</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-13">我的笔记</label>
@@ -965,7 +1236,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 <section class="module" data-mod="5" aria-label="模块五 框架、触达与上线">
   <header class="mod-head">
     <h3 class="mod-name"><span class="mod-no">模块五</span>框架、触达与上线</h3>
-    <p class="mod-meta"><span class="mod-stat">已学 0 / 5</span><span class="mod-dot">·</span>约 4 小时 15 分</p>
+    <p class="mod-meta"><span class="mod-stat">已学 0 / 5</span><span class="mod-dot">·</span><span class="mod-mini">小试 0 / 5</span><span class="mod-dot">·</span>约 4 小时 15 分</p>
   </header>
   <p class="mod-desc">用框架搭起来，用浏览器与本地设备触达真实世界，再安全地上线。</p>
   
@@ -982,8 +1253,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>把前面各课的概念装进 Microsoft Agent Framework：Agent、会话、工作流与托管。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>它是什么</b>：微软的统一框架——顺序、并发、群聊、交接、磁吸（Magentic）多种编排都覆盖。</li><li><b>面向生产的四件事</b>：OpenTelemetry 可观测性、安全、可暂停恢复的耐久性、人在环。</li><li><b>不锁死</b>：跨模型提供方、跨云，并接入 MCP / A2A 等开放标准。</li><li><b>互操作</b>：还能把已有的 LangChain / LangGraph Agent 托管到 Microsoft Foundry。</li></ol>
-        <p class="action"><span class="lab">动手</span>把你的 demo 步骤逐一映射到 MAF 的概念：Agent、工具、工作流、会话。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>前面各课的概念，最后要装进一个框架里。Microsoft Agent Framework（MAF）是微软的统一框架，支持顺序、并发、群聊、交接、磁吸（Magentic）等编排方式。</p><p>它也为生产准备了许多东西：基于 OpenTelemetry 的可观测性、安全、可暂停恢复的耐久性、人在回路；跨模型提供方、跨云，还能接入 MCP 与 A2A。</p><p>它另一个有用的能力：把已有的 LangChain / LangGraph Agent 托管到 Microsoft Foundry。你可以把前面学到的步骤，映射到 MAF 的四个词：Agent、工具、工作流、会话。</p>
+        </div>
+        <div class="mq" data-mq="14" data-a="3">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>下列哪一项「不是」Microsoft Agent Framework 强调的生产能力？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">OpenTelemetry 可观测性</button><button type="button" class="mq-opt" data-v="1">可暂停与恢复的耐久性</button><button type="button" class="mq-opt" data-v="2">人在回路的审批</button><button type="button" class="mq-opt" data-v="3">自动帮你把模型训练得更大</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 14 课：MAF 强调可观测性、安全、耐久与人在回路，不会替你训练更大的模型。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>把你的 demo 步骤逐一映射到 MAF 的概念：Agent、工具、工作流、会话。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -994,9 +1276,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="14" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 14 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/14-microsoft-agent-framework/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/14-microsoft-agent-framework/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-tool" data-lab-link="tool"><b>实验 02 · 拼一次工具调用</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-14">我的笔记</label>
@@ -1019,8 +1301,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>知道什么时候让 Agent 自己探索网页，什么时候切回确定性的页面控制。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>混合架构</b>：Browser-Use Agent 负责开放导航；Playwright 负责可预期的精确操作。</li><li><b>怎么选</b>：页面结构多变、需要找元素 → 用 Agent；结构已知、要快准稳 → 用 Actor。</li><li><b>安全护栏</b>：高风险动作先让人确认；迭代时截图留档；抽取结果用 schema 校验。</li><li><b>真实案例</b>：Microsoft Project Opal 的计算机使用场景。</li></ol>
-        <p class="action"><span class="lab">动手</span>挑一个「应该先让用户确认」的浏览器任务，写下确认点。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>计算机使用 Agent（CUA）让模型用浏览器、用界面，就像人一样。课程用 Browser-Use 做开放导航，再用 Playwright 做确定性的操作，二者共用一个 Chrome 会话。</p><p>选择的标准很简单：页面结构多变、需要「找」元素 → 用 Agent；结构已知、要快准稳地执行 → 用脚本直接控。最实用的组合是混合式：Agent 探路，代码收尾。</p><p>安全上别省：高风险动作先让人确认；用 schema 校验抽出来的数据；迭代时截图留档。真实世界里的例子是 Microsoft Project Opal。</p>
+        </div>
+        <div class="mq" data-mq="15" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>什么情况下更适合用确定性的页面控制（Actor），而不是让 Agent 探索？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">页面布局每次都不一样</button><button type="button" class="mq-opt" data-v="1">结构已知、步骤固定、要快准稳</button><button type="button" class="mq-opt" data-v="2">需要靠视觉找元素</button><button type="button" class="mq-opt" data-v="3">页面老是弹窗</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 15 课：结构固定、要快准稳就用直接控制；页面多变、需要找元素才用 Agent。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>挑一个「应该先让用户确认」的浏览器任务，写下确认点。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -1031,9 +1324,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="15" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 15 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/15-browser-use/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/15-browser-use/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-approval" data-lab-link="approval"><b>实验 05 · 按下审批闸门</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-15">我的笔记</label>
@@ -1056,8 +1349,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>讲清三种部署形态、四个扩容招式，以及 Agent 的发布生命周期。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>三种形态</b>：客户端托管、Foundry 托管 Agent（容器）、Agent 工作流（显式控制流，含审批与断点）。</li><li><b>扩容四招</b>：无状态请求（会话放外部存储）、模型路由、响应缓存、并发与背压。</li><li><b>上线不是一次性 push</b>：建 → 版本 → 离线评估 → 门禁 → 部署 → 监控 → 回归。</li><li><b>先冒烟测试</b>：花最少的钱确认「部署起来的 Agent 真能答」；「答得好不好」交给离线与在线评估。</li><li><b>变的是外围</b>：模型只占生产系统的两成，其余八成都围着这个循环转。</li></ol>
-        <p class="action"><span class="lab">动手</span>列出你的 demo 还缺哪些生产件：托管、路由、成本、评估。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>把原型推上生产，大多数变化发生在模型的「外面」：托管、身份、状态、失败处理、成本、质量、信任。课里那句比喻是——模型大概只占两成，剩下八成是运维骨架。</p><p>三种部署形态：客户端托管（你也管伸缩与状态）、Foundry 托管 Agent（你自己的容器，平台给入口与缩放）、Agent 工作流（显式控制流，含审批与可恢复的检查点）。</p><p>扩容靠几招：请求无状态（会话放外部存储）、模型路由（简单任务给小模型）、响应缓存、并发与背压。上线也不是一次 push，而是版本 → 离线评估 → 门禁 → 部署 → 监控 → 回归的循环。先做最便宜的冒烟测试：部署起来的 Agent 真的能答吗？</p>
+        </div>
+        <div class="mq" data-mq="16" data-a="0">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>下面哪一项属于「模型路由」的用法？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">把简单请求交给小模型，把复杂推理留给大模型</button><button type="button" class="mq-opt" data-v="1">给每个请求都加缓存</button><button type="button" class="mq-opt" data-v="2">让所有请求都走最贵的模型</button><button type="button" class="mq-opt" data-v="3">把会话放外部存储</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 16 课：模型路由按请求复杂度选模型，省成本；缓存、无状态、背压是另外几招。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>列出你的 demo 还缺哪些生产件：托管、路由、成本、评估。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -1068,9 +1372,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="16" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 16 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/16-deploying-scalable-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/16-deploying-scalable-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-loop" data-lab-link="loop"><b>实验 01 · 跑一圈 Agent 回路</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-16">我的笔记</label>
@@ -1093,8 +1397,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>理解小模型的长处与短板，会用 Foundry Local + Qwen 做本地 RAG 与本地 MCP。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>小模型（SLM）的长处</b>：边界清楚的结构化任务与工具调用；不擅长开放式的多跳推理。</li><li><b>获胜策略</b>：让 SLM 负责调度，让工具干重活——读文件、搜文档、跑分析。</li><li><b>本地栈</b>：Foundry Local 的 OpenAI 兼容接口 + Qwen + 本地 RAG + 本地 MCP。</li><li><b>也可以混合</b>：敏感的部分留本地，难的部分交云端。</li></ol>
-        <p class="action"><span class="lab">动手</span>决定你的 demo 哪一部分应当留在本地跑，理由是什么。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>本地 Agent 的代价和收获都很明确：小模型（SLM）参数少、跑在你的笔记本上；它擅长边界清楚的结构化任务和工具调用，不擅长开放式的多跳推理。</p><p>所以打法要变：让 SLM 负责编排，让工具干重活。模型不必「知道」整个代码库，它只需要知道什么时候该调 read_file、search_docs 或 analyze_code。</p><p>本地栈包括 Foundry Local 的 OpenAI 兼容接口、Qwen 模型、本地 RAG 与本地 MCP。也可以混着来：敏感数据留本地，难的推理交云端。</p>
+        </div>
+        <div class="mq" data-mq="17" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>本地小模型（SLM）最合适的打法是什么？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">让它凭记忆回答所有问题</button><button type="button" class="mq-opt" data-v="1">让 SLM 负责调度，把重活交给工具和检索</button><button type="button" class="mq-opt" data-v="2">关掉所有工具</button><button type="button" class="mq-opt" data-v="3">只把最复杂的推理放本地</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 17 课：让 SLM 编排，工具实现；它擅长边界清楚的任务与工具调用。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>决定你的 demo 哪一部分应当留在本地跑，理由是什么。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -1105,9 +1420,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="17" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 17 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/17-creating-local-ai-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/17-creating-local-ai-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-tool" data-lab-link="tool"><b>实验 02 · 拼一次工具调用</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-17">我的笔记</label>
@@ -1130,8 +1445,19 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     <div class="les-grid">
       <div class="les-main">
         <p class="outcome"><span class="lab">学完你会</span>理解密码学回执怎么签、怎么验，以及它证明了什么、证明不了什么。</p>
+        <p class="lab points-lab">先记住三点</p>
         <ol class="points"><li><b>要解决的问题</b>：日志谁都能改，审计者凭什么信？回执用密钥给「这一步做了什么」签名。</li><li><b>做法</b>：JSON 按 RFC 8785 规范化 → Ed25519 签名 → 附上 signature；previous_receipt_hash 把多步串成链。</li><li><b>它证明三件事</b>：哪把密钥签的、签名后有没有被改、在已验序列里的先后顺序。</li><li><b>它不证明</b>：做得对、符合政策、人类授权、真实世界产生了效果。公钥要带外信任，别信回执里自带的那把。</li></ol>
-        <p class="action"><span class="lab">动手</span>决定你 demo 里哪些动作值得签名留痕，比如付款、发邮件、改数据。</p>
+        <div class="guide">
+          <p class="lab">展开读 · 内嵌讲义</p>
+          <p>日志谁都能改，审计者凭什么相信？这门课给的答案是密码学回执：把「这一步做了什么」写成 JSON，规范化之后用密钥签名；审计者拿到公钥，就能离线验。</p><p>一份最小的回执里有：agent_id、tool_name、参数的哈希、结果的哈希、policy_id、时间、序号、上一条回执的哈希（previous_receipt_hash），以及 signature。后者把多步串成链，改任何一步都会断。</p><p>但它有边界。回执证明三件事：哪把密钥签的、签名后内容没被改、在已验序列里的顺序。它不证明：做得对、符合政策、有人类授权、真实世界产生了效果。验签用的公钥要另行信任，别信回执里自带的那把。</p>
+        </div>
+        <div class="mq" data-mq="18" data-a="1">
+          <p class="mq-q"><span class="mq-k">随堂小试</span>密码学回执「能」证明下面哪一项？</p>
+          <div class="mq-opts"><button type="button" class="mq-opt" data-v="0">Agent 的答案是正确答案</button><button type="button" class="mq-opt" data-v="1">签名之后的内容没有被改过</button><button type="button" class="mq-opt" data-v="2">这个行为经过了人类批准</button><button type="button" class="mq-opt" data-v="3">政策一定得到了执行</button></div>
+          <p class="mq-retry">再想想：换个选项，错了也不扣分。</p>
+          <p class="mq-exp"><b>答对了。</b>第 18 课：回执证明归属、完整、顺序；不证明正确、合规、授权或真实效果。</p>
+        </div>
+        <p class="action"><span class="lab">想一想（不用写下来）</span>决定你 demo 里哪些动作值得签名留痕，比如付款、发邮件、改数据。</p>
       </div>
       <aside class="les-side">
         <div class="side-block state-block">
@@ -1142,9 +1468,9 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
             <button type="button" class="state-btn" data-set="2" data-n="18" aria-pressed="false">学完了</button>
           </div>
         </div>
-        <div class="side-block">
-          <p class="side-lab">官方资料</p>
-          <nav class="les-links" aria-label="第 18 课的官方资料"><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/18-securing-ai-agents/README.md" target="_blank" rel="noopener">官方中文课文<span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/18-securing-ai-agents/README.md" target="_blank" rel="noopener">英文原文<span class="ext" aria-hidden="true">↗</span></a></nav>
+        <div class="side-block trial-block">
+          <p class="side-lab">在页内动手</p>
+          <a class="trial" href="#lab-receipt" data-lab-link="receipt"><b>实验 06 · 篡改一封回执</b><span>去实验台打开</span></a>
         </div>
         <div class="side-block note-block">
           <label class="side-lab note-lab" for="note-18">我的笔记</label>
@@ -1157,6 +1483,84 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 </section>
     </div>
   </main>
+
+  <section class="band" id="labs" aria-labelledby="labsTitle">
+    <header class="band-head">
+      <div>
+        <p class="band-kicker">实验台 · 6 个可动手实验</p>
+        <h2 id="labsTitle">试一试，比读十遍更有用</h2>
+      </div>
+      <p class="band-lede">不用装环境，不用 API key。六个实验都在这页里运行，可以随便重来——不记分，也不影响你的课程进度。</p>
+    </header>
+    <div class="band-body">
+      
+<section class="sim" id="lab-loop" aria-labelledby="labTitle-loop">
+  <header class="sim-head">
+    <span class="sim-no">实验 01</span>
+    <h3 id="labTitle-loop">跑一圈 Agent 回路</h3>
+    <span class="sim-covers">对应 01 · 02 · 03 · 07 · 09 · 10 · 16</span>
+  </header>
+  <p class="sim-intro">你是调度器。用户想订一张机票——每一步该做什么，由你决定。选错不会扣分，只会告诉你为什么不对。</p>
+  <div class="sim-stage" id="loopStage"></div>
+  <div class="sim-bar"><button type="button" class="btn ghost sim-reset" data-lab-reset="loop">重新开始</button></div>
+</section>
+
+<section class="sim" id="lab-tool" aria-labelledby="labTitle-tool">
+  <header class="sim-head">
+    <span class="sim-no">实验 02</span>
+    <h3 id="labTitle-tool">拼一次工具调用</h3>
+    <span class="sim-covers">对应 04 · 11 · 14 · 17</span>
+  </header>
+  <p class="sim-intro">大模型不会自己运行函数。它要做的是：挑对工具、填对参数、发出一个结构化的调用。现在你来当这个「大脑」。</p>
+  <div class="sim-stage" id="toolStage"></div>
+  <div class="sim-bar"><button type="button" class="btn ghost sim-reset" data-lab-reset="tool">清空重来</button></div>
+</section>
+
+<section class="sim" id="lab-rag" aria-labelledby="labTitle-rag">
+  <header class="sim-head">
+    <span class="sim-no">实验 03</span>
+    <h3 id="labTitle-rag">让检索自己纠错</h3>
+    <span class="sim-covers">对应 05 · 09</span>
+  </header>
+  <p class="sim-intro">先检索一轮，看看结果够不够。不够就改写查询，再查一次——这就是 Agentic RAG 的循环。</p>
+  <div class="sim-stage" id="ragStage"></div>
+  <div class="sim-bar"><button type="button" class="btn ghost sim-reset" data-lab-reset="rag">重新检索</button></div>
+</section>
+
+<section class="sim" id="lab-context" aria-labelledby="labTitle-context">
+  <header class="sim-head">
+    <span class="sim-no">实验 04</span>
+    <h3 id="labTitle-context">给上下文做取舍</h3>
+    <span class="sim-covers">对应 12 · 13</span>
+  </header>
+  <p class="sim-intro">上下文窗口只有 5 格。为一次「会议纪要 → 三条待办」的任务，挑出真正该给模型看的东西。</p>
+  <div class="sim-stage" id="contextStage"></div>
+  <div class="sim-bar"><button type="button" class="btn ghost sim-reset" data-lab-reset="context">清空重来</button></div>
+</section>
+
+<section class="sim" id="lab-approval" aria-labelledby="labTitle-approval">
+  <header class="sim-head">
+    <span class="sim-no">实验 05</span>
+    <h3 id="labTitle-approval">按下审批闸门</h3>
+    <span class="sim-covers">对应 06 · 08 · 15</span>
+  </header>
+  <p class="sim-intro">有些动作可以自动执行，有些应该先停下来问人。你来给这 6 个动作装闸门。</p>
+  <div class="sim-stage" id="approvalStage"></div>
+  <div class="sim-bar"><button type="button" class="btn ghost sim-reset" data-lab-reset="approval">清空重来</button></div>
+</section>
+
+<section class="sim" id="lab-receipt" aria-labelledby="labTitle-receipt">
+  <header class="sim-head">
+    <span class="sim-no">实验 06</span>
+    <h3 id="labTitle-receipt">篡改一封回执</h3>
+    <span class="sim-covers">对应 18</span>
+  </header>
+  <p class="sim-intro">给一步工具调用签个名，然后偷偷把金额改大，看看验签会不会发现。会用你浏览器里的 Web Crypto 真的算出签名。</p>
+  <div class="sim-stage" id="receiptStage"></div>
+  <div class="sim-bar"><button type="button" class="btn ghost sim-reset" data-lab-reset="receipt">重置</button></div>
+</section>
+    </div>
+  </section>
 
   <section class="band pace" id="pace" aria-labelledby="paceTitle">
     <div>
@@ -1216,10 +1620,10 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 
   <footer class="foot">
     <h2>关于这份工作台</h2>
-    <p>课程内容来自 <a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">microsoft/ai-agents-for-beginners</a>（MIT 许可）。中文课文是官方 Co-op Translator 译本；本页的要点、动手任务与自检题由编者据原文压缩改写，仅供学习整理。中文译文若与原文有出入，以英文原文为准。</p>
+    <p>课程内容来自 <a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">microsoft/ai-agents-for-beginners</a>（MIT 许可）。中文课文是官方 Co-op Translator 译本；本页的内嵌讲义、要点、随堂小试、结业自检与六个实验，由编者据原文与学习指南压缩改写，仅供学习整理。实验是为了讲清概念而做的简化演示，不是官方产品界面。中文译文若与原文有出入，以英文原文为准。</p>
     <p>本页是独立的中文学习工具，不是微软官方产品。Microsoft、Microsoft Foundry 等名称是 Microsoft 的商标。</p>
     <p>资料核对：2026 年 12 月 17 日。每课用时为编者估算，不是官方标称。已核对：18 课中文课文链接、官方学习指南与仓库当前状态。</p>
-    <p class="foot-edit">✎ 开启编辑后可直接改正文；改动 500 毫秒后存进这台设备的浏览器（键名 <code>ai-agent-workbench-v1-edits-v1</code>）。「恢复原稿」只重置正文，不动你的进度与笔记。</p>
+    <p class="foot-edit">✎ 开启编辑后可直接改正文；改动 500 毫秒后存进这台设备的浏览器（键名 <code>ai-agent-workbench-v1-edits-v2</code>）。「恢复原稿」只重置正文，不动你的进度与笔记。</p>
     <nav aria-label="官方链接">
       <a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener">官方仓库</a>
       <a href="https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/STUDY_GUIDE.md" target="_blank" rel="noopener">官方学习指南（中文）</a>
@@ -1236,7 +1640,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
   'use strict';
 
   var KEY = 'ai-agent-workbench-v1';
-  var KEY_EDITS = 'ai-agent-workbench-v1-edits-v1';
+  var KEY_EDITS = 'ai-agent-workbench-v1-edits-v2';
   var TOTAL = 18;
   var PATHS = {"all": {"seq": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "desc": "官方建议从 01–06 按顺序读完；之后每一课都能单独查。先建立全局地图，再按需要回头补。", "label": "完整 18 课"}, "found": {"seq": [1, 2, 3, 4, 5, 6], "desc": "先弄懂 Agent 是什么、框架怎么选、设计怎么做，再把工具、检索与可信这三块地基补齐。", "label": "零基础入门"}, "tools": {"seq": [4, 5, 7, 14], "desc": "从工具使用起步，补上检索与规划，再用 Microsoft Agent Framework 把零件装成系统。", "label": "工具型智能体"}, "multi": {"seq": [8, 7, 9, 11], "desc": "先看多智能体怎么协作，再回头补规划与自省，最后用 MCP / A2A / NLWeb 把边界打通。", "label": "多智能体编排"}, "prod": {"seq": [6, 10, 12, 13, 16, 18], "desc": "从可信与可观测起步，经过上下文、记忆与部署扩展，最后用密码学回执把安全补上。", "label": "准备上生产"}, "local": {"seq": [17, 4, 5, 11, 15], "desc": "用本地小模型起步，补齐工具、RAG 与协议，最后让 Agent 学会用浏览器。", "label": "本地与浏览器"}};
   var doc = document.getElementById('doc');
@@ -1248,7 +1652,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
   function lessonEl(n) { return document.getElementById('lesson-' + pad(n)); }
 
   var state = (function () {
-    var def = { progress: {}, notes: {}, path: 'all', pace: 30, quiz: {}, quizSubmitted: false };
+    var def = { progress: {}, notes: {}, path: 'all', pace: 30, quiz: {}, quizSubmitted: false, mini: {} };
     try {
       var raw = localStorage.getItem(KEY);
       if (!raw) return def;
@@ -1274,6 +1678,12 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
         });
       }
       def.quizSubmitted = !!o.quizSubmitted;
+      if (o.mini && typeof o.mini === 'object') {
+        Object.keys(o.mini).forEach(function (k) {
+          var v = +o.mini[k];
+          if (v >= 0 && v <= 3) def.mini[k] = v;
+        });
+      }
       return def;
     } catch (err) { return def; }
   })();
@@ -1359,13 +1769,38 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     if (btn) btn.setAttribute('data-go', String(info.n));
   }
 
+  function renderMini() {
+    qsa('.mq').forEach(function (box) {
+      var n = box.getAttribute('data-mq');
+      var a = +box.getAttribute('data-a');
+      var chosen = state.mini[n];
+      var right = chosen === a;
+      box.classList.toggle('is-right', right);
+      box.classList.toggle('is-wrong', chosen !== undefined && !right);
+      qsa('.mq-opt', box).forEach(function (b) {
+        var v = +b.getAttribute('data-v');
+        b.classList.toggle('is-picked', chosen === v);
+        b.classList.toggle('is-ok', right && v === a);
+        b.classList.toggle('is-no', chosen === v && !right);
+        b.disabled = right;
+      });
+    });
+  }
+
   function renderModules() {
     qsa('.module').forEach(function (m) {
       var ls = qsa('.lesson', m);
-      var d = 0;
-      ls.forEach(function (l) { if (state.progress[+l.getAttribute('data-n')] === 2) d++; });
+      var d = 0, md = 0;
+      ls.forEach(function (l) {
+        var n = +l.getAttribute('data-n');
+        if (state.progress[n] === 2) d++;
+        var mq = qs('.mq', l);
+        if (mq && state.mini[n] === +mq.getAttribute('data-a')) md++;
+      });
       var st = qs('.mod-stat', m);
       if (st) st.textContent = '已学 ' + d + ' / ' + ls.length;
+      var mn = qs('.mod-mini', m);
+      if (mn) mn.textContent = '小试 ' + md + ' / ' + ls.length;
     });
   }
 
@@ -1480,6 +1915,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
 
   function renderAll() {
     renderLessons();
+    renderMini();
     renderDial();
     renderContinue();
     renderModules();
@@ -1560,6 +1996,18 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
       state.progress[+sb.getAttribute('data-n')] = +sb.getAttribute('data-set');
       saveState();
       renderAll();
+      return;
+    }
+
+    var mo = t.closest('.mq-opt');
+    if (mo) {
+      var mbox = mo.closest('.mq');
+      var mn = mbox.getAttribute('data-mq');
+      if (state.mini[mn] === +mbox.getAttribute('data-a')) return;
+      state.mini[mn] = +mo.getAttribute('data-v');
+      saveState();
+      renderMini();
+      renderModules();
       return;
     }
 
@@ -1663,6 +2111,7 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
     try { localStorage.removeItem(KEY_EDITS); } catch (err) {}
     hydrateNotes();
     renderAll();
+    if (window.renderLabs) window.renderLabs();
   });
 
   if (btnDownload) btnDownload.addEventListener('click', function () {
@@ -1695,6 +2144,432 @@ footer.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
   });
 
   if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+})();
+
+</script>
+<script>
+window.LAB_DATA = {"loop": {"goal": "用户：「帮我订明天上海到东京、5000 元以内的机票。」", "rounds": [{"ctx": "你手里只有一句用户请求。工具箱里有：search_flights、book_flight、get_weather、calculator。", "q": "这一轮，你怎么做？", "opts": [{"t": "直接回：「已为您订好。」", "ok": false, "why": "还没查库存、也没得到确认——这句话是编出来的。"}, {"t": "先看看有哪些工具，再调用 search_flights 查上海→东京、明天的航班。", "ok": true, "why": "先查信息，再说话。", "log": "思考 → 行动：search_flights(上海 → 东京，明天，≤5000)"}, {"t": "把用户的请求原样复述一遍。", "ok": false, "why": "复述不推进任务。Agent 要做的是往前走一步。"}]}, {"ctx": "search_flights 返回 4 条：MU523 08:30 直飞 ¥3200 · NH922 14:10 直飞 ¥4880 · MU564 19:40 经停首尔 ¥2700 · JL830 09:00 直飞 ¥5200。用户的条件：预算 5000 以内，不想中转。", "q": "结果回来了，下一拍？", "opts": [{"t": "挑最便宜的 MU564，直接下单。", "ok": false, "why": "它要经停首尔，不符合「不想中转」；而且下单前要先跟用户确认。"}, {"t": "筛掉超预算与经停的，把 MU523 / NH922 交用户确认。", "ok": true, "why": "先筛再问：把高影响的动作留给人拍板。", "log": "观察 → 反思：MU564 经停、JL830 超预算 → 只剩 MU523 / NH922。把选择题交回用户。"}, {"t": "继续搜，直到找到一个更便宜又直飞的。", "ok": false, "why": "已经有满足条件的结果，继续搜是浪费。"}]}, {"ctx": "用户回：「就 NH922。」", "q": "现在该做什么？", "opts": [{"t": "调用 book_flight 下单，拿到确认号。", "ok": true, "why": "用户已确认，现在才是「行动」的一步。", "log": "行动：book_flight(NH922，明天，用户已确认) → {booking_id: \"NH922-K7Q2\", status: \"confirmed\", paid: 4880}"}, {"t": "回一句「已订好」，不调用工具。", "ok": false, "why": "不调用工具，就没有真的订票。"}, {"t": "再调用一次 search_flights。", "ok": false, "why": "用户已经选定了；重复查不解决问题。"}]}, {"ctx": "book_flight 返回：{status: \"confirmed\", booking_id: \"NH922-K7Q2\", paid: 4880}。", "q": "最后一步，怎么做？", "opts": [{"t": "核对：¥4880 ≤ ¥5000、直飞、明天 14:10；把确认号和行程告诉用户。", "ok": true, "why": "回路的最后一拍是反思：拿结果对一遍需求，再交付。", "log": "反思 → 交付：核对通过。确认号 NH922-K7Q2，¥4880，明天 14:10 起飞。"}, {"t": "任务完成了，不用看工具返回什么。", "ok": false, "why": "没看返回，就不知道下单成没成功。"}, {"t": "再订一次，确保成功。", "ok": false, "why": "重复下单可能重复扣款。"}]}], "finish": "回路闭合：观察 → 思考 → 行动 → 反思。工具的结果会成为下一轮的观察。课程里的 Planning、元认知、Agentic RAG，都是在这个圈子上做加法。"}, "tool": {"user": "用户：明天东京会下雨吗？", "tools": [{"name": "search_flights", "desc": "查询航班（只读）", "params": [["origin", "出发城市", "上海"], ["destination", "到达城市", "东京"], ["date", "出发日期 YYYY-MM-DD", "2026-12-18"]], "wrong": "这是查航班的：它要 origin、destination、date。用户问的是天气。"}, {"name": "get_weather", "desc": "查询某城市某一天的天气（只读）", "params": [["city", "城市", "东京"], ["when", "今天 / 明天 / 后天", "明天"]], "wrong": null}, {"name": "calculator", "desc": "计算一个算式（只读）", "params": [["expression", "算式", "14 + 9"]], "wrong": "calculator 只接受 expression（如 14 + 9）。它算得出温度，但不知道「东京」会不会下雨。"}], "success": "东京 · 明天 · 小雨 · 9～14℃。模型看到这条 tool result，就能回答「会下雨，记得带伞」。"}, "rag": {"question": "用户问：我想把「工具调用」练明白，先从哪一课开始？", "query0": "工具调用", "hits0": [{"t": "第 14 课 · Microsoft Agent Framework", "d": "MAF 用代码编排 Agent 与工作流：顺序、并发、群聊、交接。", "s": 62}, {"t": "第 04 课 · 工具使用设计模式", "d": "工具 schema 定义名字、参数、类型；模型生成调用，应用执行；还要处理错误。", "s": 58}, {"t": "第 12 课 · 上下文工程", "d": "工具太多会让上下文混淆；要按需加载工具描述。", "s": 51}, {"t": "第 01 课 · 什么是 AI Agent", "d": "Agent 是能调用工具、采取行动的系统。", "s": 44}], "hint_answer": "能说出「读第 04 课」，但还没回答「怎么练」。再往下走一次：把查询改窄。", "hint_all": "窗口会更满、更贵，也更难聚焦——检索不是穷举。", "query1": "工具调用 动手练习 先做什么", "hits1": [{"t": "第 04 课 · 工具使用设计模式", "d": "练习：为你的 demo 写一个工具——名字、用途、输入、输出、失败时怎么办。", "s": 91}, {"t": "第 01 课 · 什么是 AI Agent", "d": "先理解 Agent 与聊天机器人的差别，再动手。", "s": 60}, {"t": "第 07 课 · 规划设计模式", "d": "把任务拆成子步骤，再分配出去。", "s": 33}], "answer": "先读第 04 课，给一个工具写清 schema；然后去实验 02，亲手拼一次调用。", "lesson": "你刚刚走完一轮 Agentic RAG：检索 → 评估（不够）→ 改写查询 → 再检索 → 作答。依据要留痕，所以每一步都看得见。"}, "context": {"task": "任务：把本周会议纪要压成 3 条待办。上下文窗口只有 5 格。", "capacity": 5, "cards": [{"id": "sys", "title": "系统指令", "text": "你是会议助理。只输出 3 条待办，每条写明负责人。", "kind": "must"}, {"id": "minutes", "title": "本周会议纪要（480 字）", "text": "本周产品评审会的讨论与结论，含三位负责人和三个待办。", "kind": "must"}, {"id": "pref", "title": "用户偏好", "text": "待办用表格呈现，不要寒暄。", "kind": "good"}, {"id": "last", "title": "上一轮对话", "text": "用户：「就按周五会上的格式来。」", "kind": "good"}, {"id": "tools", "title": "12 个工具的完整定义", "text": "邮件、日历、搜索等 12 个工具的完整参数 schema。", "kind": "noise"}, {"id": "old", "title": "三个月前的团建聊天", "text": "2,100 字的聚餐与活动闲聊。", "kind": "noise"}, {"id": "faq", "title": "产品 FAQ", "text": "「如何重置密码」等 12 条通用问答。", "kind": "noise"}, {"id": "menu", "title": "团建餐厅菜单", "text": "11 个人的口味和忌口清单。", "kind": "noise"}]}, "approval": [{"id": "read", "t": "读一篇公开文档并写摘要", "risky": false, "hint": "只读、低风险、可撤销。"}, {"id": "order", "t": "查看订单 #A-1042 的物流状态", "risky": false, "hint": "只读查询，不改任何东西。"}, {"id": "draft", "t": "把一段内部草稿改得更正式", "risky": false, "hint": "低风险、可撤回的内部编辑。"}, {"id": "mail", "t": "给 12,000 名订阅者群发促销邮件", "risky": true, "hint": "外部可见、面向上万人、难以撤回 → 先问人。"}, {"id": "refund", "t": "给一位客户退款 ¥128", "risky": true, "hint": "涉及资金的动作 → 按本课默认先问人；若有明确的小额授权政策，另当别论。"}, {"id": "drop", "t": "删除生产数据库里的订单表", "risky": true, "hint": "不可逆、影响生产系统 → 先问人。"}], "receipt": {"type": "agent.tool_call.v1", "agent_id": "study-bot", "tool_name": "refund_customer", "tool_args": {"order": "A-1042", "amount": 128}, "sequence": 0, "previous_receipt_hash": null}};
+</script>
+<script>
+/* 实验台：六个在页面内完成的小实验。数据来自 window.LAB_DATA。 */
+(function () {
+  'use strict';
+  var D = window.LAB_DATA;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ============ 实验 01 · 跑一圈 Agent 回路 ============ */
+  var loop = { i: 0, log: [], wrong: -1, flash: '', mistakes: 0 };
+
+  function renderLoop() {
+    var box = $('loopStage');
+    if (!box) return;
+    var rounds = D.loop.rounds;
+    if (loop.i >= rounds.length) {
+      box.innerHTML =
+        '<p class="sim-progress">回路走完 · ' + rounds.length + ' 步</p>' +
+        '<p class="sim-goal">' + esc(D.loop.goal) + '</p>' +
+        '<ol class="sim-log">' + loop.log.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+        '<p class="sim-ctx">' + esc(D.loop.finish) + '</p>' +
+        (loop.mistakes
+          ? '<p class="sim-note">你走了 ' + loop.mistakes + ' 次弯路——没关系，实验不看分数。</p>'
+          : '<p class="sim-note">一气呵成，' + rounds.length + ' 步都对。</p>');
+      return;
+    }
+    var r = rounds[loop.i];
+    var html = '<p class="sim-progress">第 ' + (loop.i + 1) + ' / ' + rounds.length + ' 步</p>' +
+      '<p class="sim-goal">' + esc(D.loop.goal) + '</p>' +
+      (loop.flash ? '<p class="sim-feedback good">' + esc(loop.flash) + '</p>' : '') +
+      '<p class="sim-ctx">' + esc(r.ctx) + '</p>' +
+      '<p class="sim-q">' + esc(r.q) + '</p><div class="sim-opts">';
+    r.opts.forEach(function (o, i) {
+      html += '<button type="button" class="sim-opt' + (loop.wrong === i ? ' is-wrong' : '') +
+        '" data-loop-opt="' + i + '"><span class="sim-idx">' + String.fromCharCode(65 + i) +
+        '</span><span>' + esc(o.t) + '</span></button>';
+    });
+    html += '</div>';
+    if (loop.wrong >= 0) html += '<p class="sim-feedback">✗ ' + esc(r.opts[loop.wrong].why) + '</p>';
+    if (loop.log.length) {
+      html += '<ol class="sim-log">' + loop.log.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ============ 实验 02 · 拼一次工具调用 ============ */
+  var TL = { tool: '', vals: {}, out: null };
+
+  function toolByName(name) {
+    for (var i = 0; i < D.tool.tools.length; i++) if (D.tool.tools[i].name === name) return D.tool.tools[i];
+    return null;
+  }
+  function toolArgs() {
+    var t = toolByName(TL.tool);
+    var args = {};
+    if (t) t.params.forEach(function (p) {
+      args[p[0]] = (TL.vals[p[0]] !== undefined) ? TL.vals[p[0]] : '';
+    });
+    return args;
+  }
+  function toolPreview() {
+    return JSON.stringify({ name: TL.tool || null, arguments: toolArgs() }, null, 2);
+  }
+  function updateToolPreview() {
+    var pre = $('toolPreview');
+    if (pre) pre.textContent = toolPreview();
+  }
+  function renderTool() {
+    var box = $('toolStage');
+    if (!box) return;
+    var t = toolByName(TL.tool);
+    var sel = '<option value="">— 选一个工具 —</option>' + D.tool.tools.map(function (x) {
+      return '<option value="' + x.name + '"' + (TL.tool === x.name ? ' selected' : '') + '>' +
+        esc(x.name) + ' — ' + esc(x.desc) + '</option>';
+    }).join('');
+    var params = '';
+    if (t) {
+      params = t.params.map(function (p) {
+        var key = p[0];
+        return '<label class="sim-field">' + esc(key) + ' · ' + esc(p[1]) +
+          '<input type="text" data-tool-param="' + key + '" value="' + esc(TL.vals[key] || '') +
+          '" placeholder="' + esc(p[2]) + '" autocomplete="off"></label>';
+      }).join('');
+    }
+    var out = '';
+    if (TL.out) out = '<div class="sim-feedback ' + (TL.out.ok ? 'good' : '') + '">' + TL.out.html + '</div>';
+    box.innerHTML =
+      '<p class="sim-goal">' + esc(D.tool.user) + '</p>' +
+      '<div class="tool-grid"><div>' +
+      '<label class="sim-field">① 选工具<select id="toolSel">' + sel + '</select></label>' +
+      (t
+        ? '<p class="sim-schema">工具说明书：<b>' + esc(t.name) + '</b> — ' + esc(t.desc) + '。参数：' +
+          t.params.map(function (p) { return '<code>' + esc(p[0]) + '</code>'; }).join('、') + '。</p>'
+        : '<p class="sim-ctx">先选一个工具，再看它要什么参数。</p>') +
+      '<p class="sim-progress" style="margin-top:12px">② 填参数</p>' + params +
+      '<div class="sim-bar"><button type="button" class="btn" data-tool-run>发出调用</button></div>' +
+      '</div><div>' +
+      '<p class="sim-progress">你正在发出的调用</p>' +
+      '<pre class="sim-code" id="toolPreview">' + esc(toolPreview()) + '</pre>' +
+      '<p class="sim-ctx">模型只负责提出这样的调用；真正执行的是你的程序。结果会回到上下文里，成为下一步的观察。</p>' +
+      '<div id="toolOut">' + out + '</div>' +
+      '</div></div>';
+  }
+  function runTool() {
+    if (!TL.tool) { TL.out = { ok: false, html: '先选一个工具。' }; return renderTool(); }
+    var t = toolByName(TL.tool);
+    var a = toolArgs();
+    var out;
+    if (TL.tool === 'get_weather') {
+      var city = (a.city || '').trim();
+      var when = (a.when || '').trim();
+      if (!city) out = { ok: false, html: '✗ get_weather 需要 city：城市不能为空。' };
+      else if (city.indexOf('东京') < 0 && city.indexOf('東京') < 0) {
+        out = { ok: false, html: '✗ get_weather 返回：找不到城市「' + esc(city) + '」。' };
+      } else if (['今天', '明天', '后天'].indexOf(when) < 0) {
+        out = { ok: false, html: '✗ get_weather 说：when 只能是 今天 / 明天 / 后天。' };
+      } else {
+        out = { ok: true, html: '✓ 调用成功。<code>{ "city": "东京", "when": "明天", "summary": "小雨", "high_c": 14, "low_c": 9 }</code><br>' + esc(D.tool.success) };
+      }
+    } else {
+      out = { ok: false, html: '✗ ' + esc(t.wrong) };
+    }
+    TL.out = out;
+    renderTool();
+  }
+
+  /* ============ 实验 03 · Agentic RAG ============ */
+  var RG = { phase: 0, hint: '' };
+
+  function ragHits(hits) {
+    return '<ol class="hit-list">' + hits.map(function (h) {
+      return '<li><div class="hit-top"><b>' + esc(h.t) + '</b><span class="hit-score">' + h.s + '</span></div>' +
+        '<span class="hit-bar"><i style="width:' + h.s + '%"></i></span><p>' + esc(h.d) + '</p></li>';
+    }).join('') + '</ol>';
+  }
+  function renderRag() {
+    var box = $('ragStage');
+    if (!box) return;
+    var html = '<p class="sim-goal">' + esc(D.rag.question) + '</p>';
+    if (RG.phase === 0) {
+      html += '<p class="sim-ctx">你先发出一句查询：<code>' + esc(D.rag.query0) + '</code>。点检索，看看回来什么。</p>' +
+        '<div class="sim-bar"><button type="button" class="btn" data-rag="search">开始检索</button></div>';
+    } else if (RG.phase === 1) {
+      html += '<p class="sim-progress">查询：' + esc(D.rag.query0) + ' · 第一轮</p>' + ragHits(D.rag.hits0) +
+        '<p class="sim-q">第一轮结果回来了。它们能直接回答「怎么练」吗？</p>' +
+        '<div class="sim-opts">' +
+        '<button type="button" class="sim-opt" data-rag="answer"><span class="sim-idx">A</span><span>够了，直接作答：先读第 04 课。</span></button>' +
+        '<button type="button" class="sim-opt" data-rag="rewrite"><span class="sim-idx">B</span><span>不够。改写查询，再查一轮。</span></button>' +
+        '<button type="button" class="sim-opt" data-rag="all"><span class="sim-idx">C</span><span>把 18 课全放进上下文。</span></button>' +
+        '</div>';
+      if (RG.hint) html += '<p class="sim-feedback">' + esc(RG.hint) + '</p>';
+    } else {
+      html += '<p class="sim-progress">查询：' + esc(D.rag.query1) + ' · 第二轮（改写后）</p>' + ragHits(D.rag.hits1) +
+        '<div class="sim-feedback good">✓ 证据够了，可以作答。<br>' + esc(D.rag.answer) + '</div>' +
+        '<p class="sim-ctx">' + esc(D.rag.lesson) + '</p>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ============ 实验 04 · 给上下文做取舍 ============ */
+  var CT = { set: {}, res: null };
+
+  function renderContext() {
+    var box = $('contextStage');
+    if (!box) return;
+    var cards = D.context.cards;
+    var cap = D.context.capacity;
+    var n = 0;
+    cards.forEach(function (c) { if (CT.set[c.id]) n++; });
+    var html = '<p class="sim-goal">' + esc(D.context.task) + '</p>' +
+      '<p class="sim-progress">已用 ' + n + ' / ' + cap + ' 格</p><div class="ctx-cards">';
+    cards.forEach(function (c) {
+      var on = !!CT.set[c.id];
+      var dis = !on && n >= cap;
+      html += '<label class="card-sel' + (on ? ' is-on' : '') + (dis ? ' is-off' : '') + '">' +
+        '<input type="checkbox" id="ctx-' + c.id + '" data-ctx="' + c.id + '"' +
+        (on ? ' checked' : '') + (dis ? ' disabled' : '') + '>' +
+        '<span><b>' + esc(c.title) + '</b>' + esc(c.text) + '</span></label>';
+    });
+    html += '</div><div class="sim-bar"><button type="button" class="btn" data-ctx-run>运行模型</button></div>';
+    if (CT.res) html += '<div class="sim-feedback ' + (CT.res.ok ? 'good' : '') + '">' + CT.res.html + '</div>';
+    box.innerHTML = html;
+  }
+  function runContext() {
+    var cards = D.context.cards;
+    var ids = [];
+    cards.forEach(function (c) { if (CT.set[c.id]) ids.push(c.id); });
+    if (!ids.length) { CT.res = { ok: false, html: '先选至少一格信息，再运行。' }; return renderContext(); }
+    var missing = cards.filter(function (c) { return c.kind === 'must' && ids.indexOf(c.id) < 0; });
+    var noise = cards.filter(function (c) { return c.kind === 'noise' && ids.indexOf(c.id) >= 0; });
+    if (missing.length) {
+      CT.res = { ok: false, html: '✗ 还缺必要信息：<b>' + missing.map(function (c) { return esc(c.title); }).join('、') +
+        '</b>。模型只能反问，或者凭猜测回答。' };
+    } else if (noise.length) {
+      CT.res = { ok: false, html: '必要信息齐了，但有 <b>' + noise.length +
+        '</b> 格被无关内容占掉。能完成任务，但上下文越长，注意力越容易被分散。' };
+    } else if (ids.length === D.context.capacity) {
+      CT.res = { ok: true, html: '✓ 5 格全是这次任务用得上的信息：几条「必需」，几条「有帮助」，没有噪音。' };
+    } else {
+      CT.res = { ok: true, html: '✓ 必要信息齐全，也没让噪音进来。还有 ' +
+        (D.context.capacity - ids.length) + ' 格空着——空着比乱塞好。' };
+    }
+    renderContext();
+  }
+
+  /* ============ 实验 05 · 审批闸门 ============ */
+  var AP = { pick: {}, done: false, msg: '' };
+  function approvalCorrect(c) { return c.risky ? 'ask' : 'auto'; }
+
+  function renderApproval() {
+    var box = $('approvalStage');
+    if (!box) return;
+    var html = '<p class="sim-ctx">给 6 个动作各装一扇门：能自动做的，选「自动执行」；该先问人的，选「先问人」。全部选完再检查。</p><div class="gate-list">';
+    D.approval.forEach(function (c) {
+      var cur = AP.pick[c.id];
+      var ok = AP.done && cur === approvalCorrect(c);
+      var bad = AP.done && cur !== approvalCorrect(c);
+      html += '<div class="gate-row' + (ok ? ' is-right' : '') + (bad ? ' is-wrong' : '') + '">' +
+        '<span class="gate-t">' + esc(c.t) + '</span>' +
+        '<span class="gate-btns"><button type="button" class="gate-btn" data-ap="' + c.id +
+        '" data-val="auto" aria-pressed="' + (cur === 'auto') + '">自动执行</button>' +
+        '<button type="button" class="gate-btn" data-ap="' + c.id +
+        '" data-val="ask" aria-pressed="' + (cur === 'ask') + '">先问人</button></span>' +
+        (AP.done ? '<p class="gate-hint">' +
+          (ok ? '✓ 选对了。' : '✗ 正确答案：' + (c.risky ? '先问人' : '自动执行') + '。') + esc(c.hint) + '</p>' : '') +
+        '</div>';
+    });
+    html += '</div><div class="sim-bar"><button type="button" class="btn" data-ap-run>检查我的闸门</button></div>';
+    html += '<p class="sim-progress" id="apMsg">' + esc(AP.msg) + '</p>';
+    if (AP.done) {
+      var score = 0;
+      D.approval.forEach(function (c) { if (AP.pick[c.id] === approvalCorrect(c)) score++; });
+      html += '<div class="sim-feedback ' + (score === D.approval.length ? 'good' : '') + '">' +
+        (score === D.approval.length
+          ? '✓ 6 / 6。只读、可撤回的动作放行；外部可见、涉及资金、不可逆的拦下。'
+          : '你选对了 ' + score + ' / 6。判断标准：可逆性、外部可见、金额与影响范围。改一改再检查。') + '</div>';
+    }
+    box.innerHTML = html;
+  }
+  function runApproval() {
+    var missing = D.approval.filter(function (c) { return !AP.pick[c.id]; }).length;
+    if (missing) { AP.done = false; AP.msg = '还有 ' + missing + ' 个动作没选。'; renderApproval(); return; }
+    AP.msg = ''; AP.done = true; renderApproval();
+  }
+
+  /* ============ 实验 06 · 篡改一封回执 ============ */
+  var R2 = { keys: null, sig: null, signed: false, tampered: false, verified: null, signedHash: '', error: '' };
+
+  function canonical(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function (k) {
+      return JSON.stringify(k) + ':' + canonical(v[k]);
+    }).join(',') + '}';
+  }
+  function receiptObj() {
+    var o = JSON.parse(JSON.stringify(D.receipt));
+    if (R2.tampered) o.tool_args.amount = 1280;
+    return o;
+  }
+  function hex(buf) {
+    var a = new Uint8Array(buf), s = '';
+    for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+    return s;
+  }
+  async function sha256(text) {
+    var d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return hex(d);
+  }
+  function renderReceipt() {
+    var box = $('receiptStage');
+    if (!box) return;
+    var body = JSON.stringify(receiptObj(), null, 2);
+    var html = '<p class="sim-goal">回执正文（可以被改）</p><pre class="sim-code">' + esc(body) + '</pre>';
+    if (R2.error) html += '<p class="sim-feedback">' + esc(R2.error) + '</p>';
+    html += '<div class="sim-bar">' +
+      '<button type="button" class="btn" data-rc="sign">① 生成密钥并签名</button>' +
+      '<button type="button" class="btn ghost" data-rc="tamper">' + (R2.tampered ? '还原：金额改回 128' : '篡改：金额改成 1280') + '</button>' +
+      '<button type="button" class="btn ghost" data-rc="verify">③ 验证回执</button>' +
+      '<button type="button" class="btn ghost" data-rc="reset">重置</button></div>';
+    if (R2.signed) {
+      html += '<p class="sim-progress">签名（Ed25519）：<code>' + hex(R2.sig).slice(0, 48) + '…</code></p>' +
+        '<p class="sim-progress">签名时的正文 SHA-256：<code>' + R2.signedHash.slice(0, 24) + '…</code></p>';
+    } else {
+      html += '<p class="sim-progress">还没有签名。先点①——会用你浏览器里的 Web Crypto 真的生成一对密钥。</p>';
+    }
+    if (R2.verified === true) {
+      html += '<div class="sim-feedback good">✓ 验签通过：这把密钥确实对这份内容签了名，签名之后内容没被改过。<br><span class="sim-note">注意：它只证明「谁签的、内容没变、顺序对」——不证明做得对、合规，或有人批准。</span></div>';
+    } else if (R2.verified === false) {
+      html += '<div class="sim-feedback">✗ 验签失败：签名对不上现在这份内容——它在你签名之后被改过了。</div>';
+    }
+    box.innerHTML = html;
+  }
+  async function rcAction(act) {
+    if (act === 'reset') {
+      R2 = { keys: null, sig: null, signed: false, tampered: false, verified: null, signedHash: '', error: '' };
+      return renderReceipt();
+    }
+    if (act === 'tamper') { R2.tampered = !R2.tampered; R2.verified = null; return renderReceipt(); }
+    if (act === 'sign') {
+      try {
+        var kp = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+        var payload = new TextEncoder().encode(canonical(receiptObj()));
+        var sig = await crypto.subtle.sign({ name: 'Ed25519' }, kp.privateKey, payload);
+        R2.keys = kp; R2.sig = new Uint8Array(sig); R2.signed = true; R2.verified = null; R2.error = '';
+        R2.signedHash = await sha256(canonical(receiptObj()));
+        renderReceipt();
+      } catch (err) {
+        R2.error = '这个浏览器环境没能使用 Web Crypto 的 Ed25519。请用较新的浏览器并通过 https 或 localhost 打开；实验的其他部分仍可阅读。';
+        renderReceipt();
+      }
+      return;
+    }
+    if (act === 'verify') {
+      if (!R2.signed) { R2.error = '先点①签名，再验证。'; return renderReceipt(); }
+      try {
+        var ok = await crypto.subtle.verify({ name: 'Ed25519' }, R2.keys.publicKey, R2.sig,
+          new TextEncoder().encode(canonical(receiptObj())));
+        R2.verified = ok; R2.error = '';
+        renderReceipt();
+      } catch (err) {
+        R2.error = '验签时出了错：' + String(err);
+        renderReceipt();
+      }
+    }
+  }
+
+  /* ============ 事件委托 ============ */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var lo = t.closest('[data-loop-opt]');
+    if (lo) {
+      var i = +lo.getAttribute('data-loop-opt');
+      var r = D.loop.rounds[loop.i];
+      if (!r) return;
+      var o = r.opts[i];
+      if (o.ok) { loop.log.push(o.log); loop.flash = '✓ ' + o.why; loop.wrong = -1; loop.i++; }
+      else { loop.wrong = i; loop.flash = ''; loop.mistakes++; }
+      renderLoop();
+      return;
+    }
+    if (t.closest('[data-lab-reset="loop"]')) {
+      loop = { i: 0, log: [], wrong: -1, flash: '', mistakes: 0 }; renderLoop(); return;
+    }
+
+    if (t.closest('[data-tool-run]')) { runTool(); return; }
+    if (t.closest('[data-lab-reset="tool"]')) { TL = { tool: '', vals: {}, out: null }; renderTool(); return; }
+
+    var rb = t.closest('[data-rag]');
+    if (rb) {
+      var a = rb.getAttribute('data-rag');
+      if (a === 'search') { RG.phase = 1; RG.hint = ''; }
+      else if (a === 'rewrite') { RG.phase = 2; RG.hint = ''; }
+      else if (a === 'answer') RG.hint = D.rag.hint_answer;
+      else if (a === 'all') RG.hint = D.rag.hint_all;
+      renderRag(); return;
+    }
+    if (t.closest('[data-lab-reset="rag"]')) { RG = { phase: 0, hint: '' }; renderRag(); return; }
+
+    if (t.closest('[data-ctx-run]')) { runContext(); return; }
+    if (t.closest('[data-lab-reset="context"]')) { CT = { set: {}, res: null }; renderContext(); return; }
+
+    var ap = t.closest('[data-ap]');
+    if (ap) {
+      AP.pick[ap.getAttribute('data-ap')] = ap.getAttribute('data-val');
+      AP.done = false; AP.msg = ''; renderApproval(); return;
+    }
+    if (t.closest('[data-ap-run]')) { runApproval(); return; }
+    if (t.closest('[data-lab-reset="approval"]')) { AP = { pick: {}, done: false, msg: '' }; renderApproval(); return; }
+
+    var rc = t.closest('[data-rc]');
+    if (rc) { rcAction(rc.getAttribute('data-rc')); return; }
+
+    var ll = t.closest('[data-lab-link]');
+    if (ll) {
+      var lab = document.getElementById('lab-' + ll.getAttribute('data-lab-link'));
+      if (lab) {
+        lab.classList.remove('is-flash');
+        void lab.offsetWidth;
+        lab.classList.add('is-flash');
+      }
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === 'toolSel') { TL.tool = t.value; TL.vals = {}; TL.out = null; renderTool(); return; }
+    if (t.matches && t.matches('[data-ctx]')) {
+      var id = t.getAttribute('data-ctx');
+      CT.set[id] = t.checked;
+      CT.res = null;
+      renderContext();
+      var again = document.getElementById('ctx-' + id);
+      if (again) again.focus();
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches('[data-tool-param]')) {
+      TL.vals[t.getAttribute('data-tool-param')] = t.value;
+      TL.out = null;
+      var out = $('toolOut');
+      if (out) out.innerHTML = '';
+      updateToolPreview();
+    }
+  });
+
+  function renderAllLabs() {
+    renderLoop(); renderTool(); renderRag(); renderContext(); renderApproval(); renderReceipt();
+  }
+  window.renderLabs = renderAllLabs;
+  renderAllLabs();
 })();
 
 </script>
